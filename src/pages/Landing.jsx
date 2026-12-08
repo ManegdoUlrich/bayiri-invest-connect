@@ -37,21 +37,21 @@ const t = {
       { label: "Burkina & Diaspora réunis", desc: "Une équipe jeune, locale et internationale" },
       { label: "Réseau de partenaires solide", desc: "Artisans, notaires, architectes et banques" },
     ],
-    featuresTitle: "Le terrain, géré.\nVous, informé.",
+    featuresTitle: "Le terrain géré. Vous, informé.",
     features: [
       { icon: MapPin, title: "Agent local dédié", desc: "Un représentant certifié sur le terrain pour défendre vos intérêts et coordonner chaque intervenant." },
       { icon: Building2, title: "Suivi de chantier", desc: "Photos géolocalisées, rapports hebdomadaires et mises à jour en temps réel directement sur votre tableau de bord." },
       { icon: TrendingUp, title: "Opportunités business", desc: "Identification de terrains, commerces et opportunités d'investissement adaptés à votre budget et vos objectifs." },
       { icon: Shield, title: "Sécurité juridique", desc: "Vérification des titres fonciers, accompagnement administratif et contrats électroniques sécurisés." },
     ],
-    howTitle: "Investir depuis l'étranger,\nsimple comme bonjour.",
+    howTitle: "Investir depuis l'étranger, simplement.",
     steps: [
       { num: "01", title: "Créez votre compte", desc: "Inscription en 2 minutes. Décrivez votre projet et votre budget." },
       { num: "02", title: "Vous choisissez votre partenaire", desc: "Sélectionnez l'expert certifié qui prendra en charge votre projet." },
       { num: "03", title: "Suivez en temps réel", desc: "Rapports, photos, documents : tout est dans votre espace." },
       { num: "04", title: "Investissement sécurisé", desc: "Contrats électroniques et paiements gérés en toute sécurité." },
     ],
-    platformTitle: "Votre chantier,\nlisible depuis Paris.",
+    platformTitle: "Votre chantier, lisible depuis l'étranger.",
     platformFeatures: [
       "Tableau de bord par projet",
       "Photos terrain géolocalisées",
@@ -96,21 +96,21 @@ const t = {
       { label: "Burkina & Diaspora together", desc: "A young, local and international team" },
       { label: "Strong partner network", desc: "Builders, notaries, architects and banks" },
     ],
-    featuresTitle: "The ground, managed.\nYou, informed.",
+    featuresTitle: "The ground managed. You, informed.",
     features: [
       { icon: MapPin, title: "Dedicated local agent", desc: "A certified representative on the ground to defend your interests and coordinate every party." },
       { icon: Building2, title: "Construction tracking", desc: "Geolocated photos, weekly reports and real-time updates directly on your dashboard." },
       { icon: TrendingUp, title: "Business opportunities", desc: "Land, shops and investment opportunities matched to your budget and goals." },
       { icon: Shield, title: "Legal protection", desc: "Land title verification, administrative support and secure electronic contracts." },
     ],
-    howTitle: "Investing from abroad,\nmade simple.",
+    howTitle: "Investing from abroad, made simple.",
     steps: [
       { num: "01", title: "Create your account", desc: "Sign up in 2 minutes. Describe your project and budget." },
       { num: "02", title: "You choose your partner", desc: "Select the certified expert who will take charge of your project." },
       { num: "03", title: "Track in real time", desc: "Reports, photos, documents: all in your personal space." },
       { num: "04", title: "Secured investment", desc: "Electronic contracts and payments managed securely." },
     ],
-    platformTitle: "Your site,\nreadable from London.",
+    platformTitle: "Your site, readable from anywhere.",
     platformFeatures: [
       "Per-project dashboard",
       "Geolocated field photos",
@@ -347,18 +347,18 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── Features — bento sombre style Qonto ─────────────── */}
-      <section id="solutions" style={{ background: "hsl(0,0%,2%)", paddingTop: 100, paddingBottom: 100 }}>
+      {/* ── Features — bento lumineux ─────────────────────────── */}
+      <section id="solutions" style={{ background: "#F7F6F2", paddingTop: 100, paddingBottom: 100 }}>
         <div style={{ paddingLeft: G, paddingRight: G, maxWidth: 1200, margin: "0 auto" }}>
           {/* Header */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 40 }}>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(2rem, 3.5vw, 3.2rem)", letterSpacing: "-0.03em", color: "white", lineHeight: 1.1, margin: 0, whiteSpace: "pre-line", maxWidth: 560 }}>
+            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(2rem, 3.5vw, 3.2rem)", letterSpacing: "-0.03em", color: "#0A0A0A", lineHeight: 1.1, margin: 0, maxWidth: 640 }}>
               {tx.featuresTitle}
             </h2>
             <Link to="/register" style={{ textDecoration: "none", flexShrink: 0 }}>
-              <button style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 22px", borderRadius: 8, border: "1px solid rgba(255,255,255,0.18)", background: "transparent", color: "rgba(255,255,255,0.8)", fontSize: 14, fontWeight: 500, cursor: "pointer", whiteSpace: "nowrap" }}
-                onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.07)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.35)"; }}
-                onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.18)"; }}>
+              <button style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 22px", borderRadius: 8, border: "1px solid #DDDDD8", background: "white", color: "#0A0A0A", fontSize: 14, fontWeight: 500, cursor: "pointer", whiteSpace: "nowrap" }}
+                onMouseEnter={e => { e.currentTarget.style.background = "#F0EFEB"; e.currentTarget.style.borderColor = "#C0C0BA"; }}
+                onMouseLeave={e => { e.currentTarget.style.background = "white"; e.currentTarget.style.borderColor = "#DDDDD8"; }}>
                 {lang === "fr" ? "Démarrer" : "Get started"} <ArrowRight style={{ width: 14, height: 14 }} />
               </button>
             </Link>
@@ -368,27 +368,27 @@ export default function Landing() {
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gridTemplateRows: "auto auto", gap: 12 }}>
 
             {/* Carte 1 — Agent local — col 1, row 1 */}
-            <div style={{ gridColumn: "1", gridRow: "1", background: "rgb(26,26,26)", borderRadius: 20, border: "1px solid rgba(255,255,255,0.07)", padding: "32px 28px", display: "flex", flexDirection: "column", gap: 20, minHeight: 220 }}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: "rgba(255,255,255,0.07)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <MapPin style={{ width: 18, height: 18, color: "rgba(255,255,255,0.6)" }} />
+            <div style={{ gridColumn: "1", gridRow: "1", background: "white", borderRadius: 20, border: "1px solid #EAEAE6", padding: "32px 28px", display: "flex", flexDirection: "column", gap: 20, minHeight: 220, boxShadow: "0 1px 4px rgba(0,0,0,0.05)" }}>
+              <div style={{ width: 40, height: 40, borderRadius: 10, background: "#F0EFEB", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <MapPin style={{ width: 18, height: 18, color: "#555550" }} />
               </div>
               <div>
-                <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "1.35rem", color: "white", margin: "0 0 12px", lineHeight: 1.2 }}>{tx.features[0].title}</h3>
-                <p style={{ fontSize: 15, color: "rgb(180,180,180)", lineHeight: 1.65, margin: 0 }}>{tx.features[0].desc}</p>
+                <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "1.35rem", color: "#0A0A0A", margin: "0 0 12px", lineHeight: 1.2 }}>{tx.features[0].title}</h3>
+                <p style={{ fontSize: 15, color: "#5A5A54", lineHeight: 1.65, margin: 0 }}>{tx.features[0].desc}</p>
               </div>
             </div>
 
-            {/* Carte 2 — Suivi chantier — col 2-3, rows 1-2 — carte CLAIRE comme Qonto */}
-            <div style={{ gridColumn: "2 / 4", gridRow: "1 / 3", backgroundImage: "radial-gradient(66% 50% at 65% 30%, rgb(218,218,218) 0%, rgb(246,246,246) 100%)", borderRadius: 20, border: "1px solid rgba(0,0,0,0.06)", padding: "36px 32px", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+            {/* Carte 2 — Suivi chantier — col 2-3, rows 1-2 — accent sombre */}
+            <div style={{ gridColumn: "2 / 4", gridRow: "1 / 3", background: "#111110", borderRadius: 20, border: "1px solid rgba(255,255,255,0.06)", padding: "36px 32px", display: "flex", flexDirection: "column", overflow: "hidden" }}>
               <div style={{ marginBottom: "auto" }}>
-                <div style={{ width: 40, height: 40, borderRadius: 10, background: "rgba(0,0,0,0.07)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20 }}>
-                  <Building2 style={{ width: 18, height: 18, color: "rgba(0,0,0,0.55)" }} />
+                <div style={{ width: 40, height: 40, borderRadius: 10, background: "rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20 }}>
+                  <Building2 style={{ width: 18, height: 18, color: "rgba(255,255,255,0.6)" }} />
                 </div>
-                <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "1.55rem", color: "rgb(5,5,5)", margin: "0 0 12px", lineHeight: 1.15 }}>{tx.features[1].title}</h3>
-                <p style={{ fontSize: 15, color: "rgb(61,61,61)", lineHeight: 1.65, margin: "0 0 28px", maxWidth: 420 }}>{tx.features[1].desc}</p>
+                <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "1.55rem", color: "white", margin: "0 0 12px", lineHeight: 1.15 }}>{tx.features[1].title}</h3>
+                <p style={{ fontSize: 15, color: "rgba(255,255,255,0.55)", lineHeight: 1.65, margin: "0 0 28px", maxWidth: 420 }}>{tx.features[1].desc}</p>
               </div>
-              {/* Mini mockup chantier — fond sombre sur carte claire */}
-              <div style={{ background: "rgb(26,26,26)", borderRadius: 14, padding: "18px 20px", border: "1px solid rgba(255,255,255,0.08)" }}>
+              {/* Mini mockup chantier */}
+              <div style={{ background: "rgba(255,255,255,0.05)", borderRadius: 14, padding: "18px 20px", border: "1px solid rgba(255,255,255,0.08)" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
                   <div style={{ display: "flex", gap: 5 }}>
                     {["#ff5f57","#febc2e","#28c840"].map(c => <div key={c} style={{ width: 9, height: 9, borderRadius: "50%", background: c }} />)}
@@ -397,45 +397,45 @@ export default function Landing() {
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 6, marginBottom: 12 }}>
                   {[{ label: "Fondation", n: "14 photos" }, { label: "Murs R+1", n: "9 photos" }, { label: "Toiture", n: "6 photos" }].map((item, i) => (
-                    <div key={i} style={{ background: "rgba(255,255,255,0.05)", borderRadius: 8, padding: "10px 8px", textAlign: "center" }}>
+                    <div key={i} style={{ background: "rgba(255,255,255,0.06)", borderRadius: 8, padding: "10px 8px", textAlign: "center" }}>
                       <p style={{ fontSize: 11, fontWeight: 600, color: "rgba(255,255,255,0.65)", margin: "0 0 3px" }}>{item.n}</p>
                       <p style={{ fontSize: 10, color: "rgba(255,255,255,0.35)", margin: 0 }}>{item.label}</p>
                     </div>
                   ))}
                 </div>
-                <div style={{ background: "rgba(255,255,255,0.05)", borderRadius: 8, padding: "12px 14px" }}>
+                <div style={{ background: "rgba(255,255,255,0.06)", borderRadius: 8, padding: "12px 14px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 8 }}>
                     <span style={{ fontSize: 12, color: "rgba(255,255,255,0.7)", fontWeight: 500 }}>Villa Ouagadougou Nord</span>
                     <span style={{ fontSize: 12, color: "white", fontWeight: 700 }}>68%</span>
                   </div>
-                  <div style={{ height: 4, background: "rgba(255,255,255,0.08)", borderRadius: 2, overflow: "hidden" }}>
-                    <div style={{ width: "68%", height: "100%", background: "linear-gradient(to right, rgba(255,255,255,0.35), white)", borderRadius: 2 }} />
+                  <div style={{ height: 4, background: "rgba(255,255,255,0.1)", borderRadius: 2, overflow: "hidden" }}>
+                    <div style={{ width: "68%", height: "100%", background: "linear-gradient(to right, rgba(255,255,255,0.4), white)", borderRadius: 2 }} />
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Carte 3 — Sécurité juridique — col 1, row 2 */}
-            <div style={{ gridColumn: "1", gridRow: "2", background: "rgb(26,26,26)", borderRadius: 20, border: "1px solid rgba(255,255,255,0.07)", padding: "32px 28px", display: "flex", flexDirection: "column", gap: 20 }}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: "rgba(255,255,255,0.07)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <Shield style={{ width: 18, height: 18, color: "rgba(255,255,255,0.6)" }} />
+            <div style={{ gridColumn: "1", gridRow: "2", background: "white", borderRadius: 20, border: "1px solid #EAEAE6", padding: "32px 28px", display: "flex", flexDirection: "column", gap: 20, boxShadow: "0 1px 4px rgba(0,0,0,0.05)" }}>
+              <div style={{ width: 40, height: 40, borderRadius: 10, background: "#F0EFEB", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Shield style={{ width: 18, height: 18, color: "#555550" }} />
               </div>
               <div>
-                <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "1.35rem", color: "white", margin: "0 0 12px", lineHeight: 1.2 }}>{tx.features[3].title}</h3>
-                <p style={{ fontSize: 15, color: "rgb(180,180,180)", lineHeight: 1.65, margin: 0 }}>{tx.features[3].desc}</p>
+                <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "1.35rem", color: "#0A0A0A", margin: "0 0 12px", lineHeight: 1.2 }}>{tx.features[3].title}</h3>
+                <p style={{ fontSize: 15, color: "#5A5A54", lineHeight: 1.65, margin: 0 }}>{tx.features[3].desc}</p>
               </div>
             </div>
 
           </div>
 
           {/* Carte large — Opportunités — pleine largeur en bas */}
-          <div style={{ marginTop: 12, background: "rgb(26,26,26)", borderRadius: 20, border: "1px solid rgba(255,255,255,0.07)", padding: "36px 40px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 40 }}>
+          <div style={{ marginTop: 12, background: "white", borderRadius: 20, border: "1px solid #EAEAE6", padding: "36px 40px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 40, boxShadow: "0 1px 4px rgba(0,0,0,0.05)" }}>
             <div style={{ flex: 1 }}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: "rgba(255,255,255,0.07)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20 }}>
-                <TrendingUp style={{ width: 18, height: 18, color: "rgba(255,255,255,0.6)" }} />
+              <div style={{ width: 40, height: 40, borderRadius: 10, background: "#F0EFEB", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20 }}>
+                <TrendingUp style={{ width: 18, height: 18, color: "#555550" }} />
               </div>
-              <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "1.55rem", color: "white", margin: "0 0 12px", lineHeight: 1.15 }}>{tx.features[2].title}</h3>
-              <p style={{ fontSize: 15, color: "rgb(180,180,180)", lineHeight: 1.65, margin: 0, maxWidth: 520 }}>{tx.features[2].desc}</p>
+              <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "1.55rem", color: "#0A0A0A", margin: "0 0 12px", lineHeight: 1.15 }}>{tx.features[2].title}</h3>
+              <p style={{ fontSize: 15, color: "#5A5A54", lineHeight: 1.65, margin: 0, maxWidth: 520 }}>{tx.features[2].desc}</p>
             </div>
             {/* Types d'investissement */}
             <div style={{ display: "flex", flexDirection: "column", gap: 8, flexShrink: 0 }}>
@@ -444,9 +444,9 @@ export default function Landing() {
                 lang === "fr" ? "Commercial & PME" : "Commercial & SME",
                 lang === "fr" ? "Terrain & foncier" : "Land & property",
               ].map(label => (
-                <div key={label} style={{ background: "rgba(255,255,255,0.05)", borderRadius: 10, padding: "10px 18px", display: "flex", alignItems: "center", gap: 10 }}>
-                  <div style={{ width: 6, height: 6, borderRadius: "50%", background: "rgba(255,255,255,0.3)", flexShrink: 0 }} />
-                  <span style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", whiteSpace: "nowrap" }}>{label}</span>
+                <div key={label} style={{ background: "#F0EFEB", borderRadius: 10, padding: "10px 18px", display: "flex", alignItems: "center", gap: 10 }}>
+                  <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#888882", flexShrink: 0 }} />
+                  <span style={{ fontSize: 13, color: "#3A3A36", fontWeight: 500, whiteSpace: "nowrap" }}>{label}</span>
                 </div>
               ))}
             </div>
@@ -457,18 +457,18 @@ export default function Landing() {
       {/* ── How it works ─────────────────────────────────────── */}
       <section id="comment" style={{ background: "white", paddingTop: 100, paddingBottom: 100 }}>
         <div style={{ ...WRAP }}>
-          <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 56, lineHeight: 1.15, whiteSpace: "pre-line", color: "rgb(5,5,5)" }}>
+          <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 56, lineHeight: 1.15, color: "#0A0A0A" }}>
             {tx.howTitle}
           </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 40 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 32 }}>
             {tx.steps.map((step, i) => (
               <div key={step.num}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 28 }}>
                   <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, color: "rgb(160,160,160)", letterSpacing: "0.1em" }}>{step.num}</span>
                   {i < tx.steps.length - 1 && <div style={{ flex: 1, height: 1, background: "hsl(0,0%,91%)" }} />}
                 </div>
-                <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "1.1rem", color: "rgb(5,5,5)", marginBottom: 10 }}>{step.title}</h3>
-                <p style={{ fontSize: 15, lineHeight: 1.65, color: "rgb(100,100,100)", margin: 0 }}>{step.desc}</p>
+                <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "1rem", color: "#0A0A0A", marginBottom: 10, lineHeight: 1.3 }}>{step.title}</h3>
+                <p style={{ fontSize: 14, lineHeight: 1.65, color: "rgb(100,100,100)", margin: 0 }}>{step.desc}</p>
               </div>
             ))}
           </div>
@@ -480,7 +480,7 @@ export default function Landing() {
         <div style={{ paddingLeft: G, paddingRight: G }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 48, maxWidth: 1200, margin: "0 auto 48px" }}>
             <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", color: "white", lineHeight: 1.15, margin: 0 }}>
-              {lang === "fr" ? "Vos projets,\nconcrétisés." : "Your projects,\nrealized."}
+              {lang === "fr" ? "Vos projets, concrétisés." : "Your projects, realized."}
             </h2>
             <Link to="/register" style={{ textDecoration: "none", flexShrink: 0 }}>
               <button style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 20px", borderRadius: 8, border: "1px solid rgba(255,255,255,0.2)", background: "transparent", color: "rgba(255,255,255,0.8)", fontSize: 14, fontWeight: 500, cursor: "pointer", whiteSpace: "nowrap" }}>
@@ -526,7 +526,7 @@ export default function Landing() {
       <section style={{ background: "white", paddingTop: 100, paddingBottom: 100 }}>
         <div style={{ ...WRAP, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 72, alignItems: "center" }}>
           <div>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 32, lineHeight: 1.15, whiteSpace: "pre-line", color: "rgb(5,5,5)" }}>
+            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 32, lineHeight: 1.15, color: "#0A0A0A" }}>
               {tx.platformTitle}
             </h2>
             <ul style={{ listStyle: "none", padding: 0, margin: "0 0 40px 0", display: "flex", flexDirection: "column", gap: 0 }}>
@@ -605,25 +605,25 @@ export default function Landing() {
       </section>
 
       {/* ── Testimonials ─────────────────────────────────────── */}
-      <section id="avis" style={{ background: "hsl(0,0%,6%)", paddingTop: 100, paddingBottom: 100 }}>
+      <section id="avis" style={{ background: "#F7F6F2", paddingTop: 100, paddingBottom: 100 }}>
         <div style={{ ...WRAP }}>
-          <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 48, color: "white" }}>
+          <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 48, color: "#0A0A0A" }}>
             {tx.testimonialsTitle}
           </h2>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16 }}>
             {tx.testimonials.map(t => (
-              <div key={t.name} style={{ background: "hsl(0,0%,10%)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: 20, padding: "32px 28px", display: "flex", flexDirection: "column", gap: 18 }}>
+              <div key={t.name} style={{ background: "white", border: "1px solid #EAEAE6", borderRadius: 20, padding: "32px 28px", display: "flex", flexDirection: "column", gap: 18, boxShadow: "0 1px 4px rgba(0,0,0,0.05)" }}>
                 <div style={{ display: "flex", gap: 3 }}>
-                  {[...Array(t.stars)].map((_, i) => <Star key={i} style={{ width: 14, height: 14, fill: "rgba(255,255,255,0.6)", color: "rgba(255,255,255,0.6)" }} />)}
+                  {[...Array(t.stars)].map((_, i) => <Star key={i} style={{ width: 14, height: 14, fill: "#C8A85A", color: "#C8A85A" }} />)}
                 </div>
-                <p style={{ fontSize: 15, lineHeight: 1.72, color: "rgba(255,255,255,0.7)", flex: 1, margin: 0 }}>{t.text}</p>
+                <p style={{ fontSize: 15, lineHeight: 1.72, color: "#3A3A36", flex: 1, margin: 0 }}>{t.text}</p>
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                  <div style={{ width: 38, height: 38, borderRadius: "50%", background: "rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14, color: "rgba(255,255,255,0.55)", flexShrink: 0 }}>
+                  <div style={{ width: 38, height: 38, borderRadius: "50%", background: "#111110", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, fontSize: 14, color: "white", flexShrink: 0 }}>
                     {t.name.charAt(0)}
                   </div>
                   <div>
-                    <p style={{ fontWeight: 600, fontSize: 14, color: "white", margin: "0 0 2px 0" }}>{t.name}</p>
-                    <p style={{ fontSize: 12, color: "rgba(255,255,255,0.35)", margin: 0 }}>{t.origin}</p>
+                    <p style={{ fontWeight: 600, fontSize: 14, color: "#0A0A0A", margin: "0 0 2px 0" }}>{t.name}</p>
+                    <p style={{ fontSize: 12, color: "#888882", margin: 0 }}>{t.origin}</p>
                   </div>
                 </div>
               </div>
@@ -693,30 +693,30 @@ export default function Landing() {
       </section>
 
       {/* ── Équipe & Partenaires ─────────────────────────────── */}
-      <section id="equipe" style={{ background: "hsl(0,0%,2%)", paddingTop: 100, paddingBottom: 100 }}>
+      <section id="equipe" style={{ background: "#F7F6F2", paddingTop: 100, paddingBottom: 100 }}>
         <div style={{ ...WRAP }}>
           <div style={{ maxWidth: 640, marginBottom: 64 }}>
-            <p style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", margin: "0 0 14px" }}>
+            <p style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#888882", margin: "0 0 14px" }}>
               {lang === "fr" ? "L'équipe" : "The team"}
             </p>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", lineHeight: 1.15, color: "white", margin: "0 0 18px" }}>
-              {lang === "fr" ? "Une équipe à votre service." : "A team at your service."}
+            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", lineHeight: 1.15, color: "#0A0A0A", margin: "0 0 18px" }}>
+              {lang === "fr" ? "Des personnes derrière chaque projet." : "Real people behind every project."}
             </h2>
-            <p style={{ fontSize: 17, lineHeight: 1.75, color: "rgba(255,255,255,0.5)", margin: "0 0 24px" }}>
+            <p style={{ fontSize: 17, lineHeight: 1.75, color: "#5A5A54", margin: "0 0 24px" }}>
               {lang === "fr"
-                ? "Derrière chaque projet suivi, il y a des personnes engagées, formées et ancrées dans la réalité du terrain burkinabè."
-                : "Behind every followed project, there are committed people, trained and rooted in the reality of the Burkinabè field."}
+                ? "Une équipe dirigeante engagée et un réseau de partenaires certifiés — juristes, notaires et entreprises BTP — pour concrétiser vos projets au Burkina Faso."
+                : "A committed leadership team and a network of certified partners — lawyers, notaries and construction firms — to bring your projects to life in Burkina Faso."}
             </p>
-            <Link to="/equipe" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 600, color: "white", textDecoration: "none", border: "1px solid rgba(255,255,255,0.2)", borderRadius: 8, padding: "9px 16px" }}>
+            <Link to="/equipe" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 600, color: "#0A0A0A", textDecoration: "none", border: "1px solid #DDDDD8", borderRadius: 8, padding: "9px 16px", background: "white" }}>
               {lang === "fr" ? "Voir l'équipe" : "Meet the team"} <ArrowRight style={{ width: 14, height: 14 }} />
             </Link>
           </div>
 
           {/* Équipe dirigeante */}
-          <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.3)", margin: "0 0 20px" }}>
-            {lang === "fr" ? "Équipe dirigeante" : "Leadership team"}
+          <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "#AAAAAA", margin: "0 0 20px" }}>
+            {lang === "fr" ? "Équipe dirigeante" : "Leadership"}
           </p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16, marginBottom: 64 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16, marginBottom: 56 }}>
             {[
               {
                 initials: "MU",
@@ -731,46 +731,52 @@ export default function Landing() {
                 desc: lang === "fr" ? "Spécialiste en gestion de projets et coordination terrain. Coordination des agents certifiés et suivi de qualité." : "Specialist in project management and field coordination. Coordination of certified agents and quality tracking.",
               },
             ].map(person => (
-              <div key={person.name} style={{ background: "rgb(26,26,26)", borderRadius: 20, border: "1px solid rgba(255,255,255,0.07)", padding: "32px 28px", display: "flex", gap: 20, alignItems: "flex-start" }}>
-                <div style={{ width: 56, height: 56, borderRadius: "50%", background: "rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 18, color: "white", flexShrink: 0 }}>
+              <div key={person.name} style={{ background: "white", borderRadius: 20, border: "1px solid #EAEAE6", padding: "32px 28px", display: "flex", gap: 20, alignItems: "flex-start", boxShadow: "0 1px 4px rgba(0,0,0,0.05)" }}>
+                <div style={{ width: 52, height: 52, borderRadius: "50%", background: "#111110", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: 17, color: "white", flexShrink: 0 }}>
                   {person.initials}
                 </div>
                 <div>
-                  <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "1.1rem", color: "white", margin: "0 0 4px" }}>{person.name}</h3>
-                  <p style={{ fontSize: 13, color: "rgba(255,255,255,0.45)", margin: "0 0 12px", fontWeight: 500 }}>{person.role}</p>
-                  <p style={{ fontSize: 14, color: "rgba(255,255,255,0.55)", lineHeight: 1.65, margin: 0 }}>{person.desc}</p>
+                  <h3 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "1.1rem", color: "#0A0A0A", margin: "0 0 4px" }}>{person.name}</h3>
+                  <p style={{ fontSize: 13, color: "#888882", margin: "0 0 12px", fontWeight: 500 }}>{person.role}</p>
+                  <p style={{ fontSize: 14, color: "#5A5A54", lineHeight: 1.65, margin: 0 }}>{person.desc}</p>
                 </div>
               </div>
             ))}
           </div>
 
           {/* Partenaires */}
-          <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.3)", margin: "0 0 20px" }}>
-            {lang === "fr" ? "Nos partenaires" : "Our partners"}
+          <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "#AAAAAA", margin: "0 0 20px" }}>
+            {lang === "fr" ? "Réseau partenaires" : "Partner network"}
           </p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
             {[
               {
                 label: lang === "fr" ? "Juridique" : "Legal",
                 title: lang === "fr" ? "Cabinet juridique" : "Legal firm",
-                desc: lang === "fr" ? "Conseil en droit immobilier et commercial. Protection de vos intérêts à chaque étape de la transaction." : "Counsel in real estate and commercial law. Protection of your interests at every stage of the transaction.",
+                desc: lang === "fr" ? "Conseil en droit immobilier et commercial. Protection de vos intérêts à chaque étape." : "Counsel in real estate and commercial law. Protection of your interests at every stage.",
+                dot: "#4A7C59",
               },
               {
                 label: lang === "fr" ? "Notarial" : "Notarial",
                 title: lang === "fr" ? "Étude notariale" : "Notarial office",
                 desc: lang === "fr" ? "Authentification des actes fonciers et sécurisation de vos transactions. Conformité avec le droit burkinabè." : "Authentication of land deeds and securing your transactions. Compliance with Burkinabè law.",
+                dot: "#7A5C38",
               },
               {
                 label: "BTP",
-                title: lang === "fr" ? "Bureaux d'études BTP" : "Construction firms",
-                desc: lang === "fr" ? "Suivi technique, contrôle qualité et réalisation de vos projets de construction. Experts certifiés sur le terrain." : "Technical monitoring, quality control and completion of your construction projects. Certified field experts.",
+                title: lang === "fr" ? "Entreprises BTP" : "Construction firms",
+                desc: lang === "fr" ? "Suivi technique, contrôle qualité et réalisation de vos projets. Experts certifiés sur le terrain." : "Technical monitoring, quality control and project delivery. Certified experts on the ground.",
+                dot: "#3A5C7A",
               },
             ].map(partner => (
-              <div key={partner.title} style={{ background: "rgb(26,26,26)", borderRadius: 20, border: "1px solid rgba(255,255,255,0.07)", padding: "28px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
-                <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(255,255,255,0.3)" }}>{partner.label}</span>
+              <div key={partner.title} style={{ background: "white", borderRadius: 20, border: "1px solid #EAEAE6", padding: "28px 24px", display: "flex", flexDirection: "column", gap: 14, boxShadow: "0 1px 4px rgba(0,0,0,0.05)" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <div style={{ width: 8, height: 8, borderRadius: "50%", background: partner.dot, flexShrink: 0 }} />
+                  <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#888882" }}>{partner.label}</span>
+                </div>
                 <div>
-                  <h4 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "1.1rem", color: "white", margin: "0 0 10px" }}>{partner.title}</h4>
-                  <p style={{ fontSize: 14, color: "rgba(255,255,255,0.5)", lineHeight: 1.65, margin: 0 }}>{partner.desc}</p>
+                  <h4 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "1.1rem", color: "#0A0A0A", margin: "0 0 10px" }}>{partner.title}</h4>
+                  <p style={{ fontSize: 14, color: "#5A5A54", lineHeight: 1.65, margin: 0 }}>{partner.desc}</p>
                 </div>
               </div>
             ))}
@@ -783,8 +789,8 @@ export default function Landing() {
         <div style={{ ...WRAP, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 64, alignItems: "start" }}>
           <div>
             <p style={{ fontSize: 12, fontWeight: 600, color: "rgb(5,5,5)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 16 }}>Contact</p>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 18, lineHeight: 1.15, color: "rgb(5,5,5)", whiteSpace: "pre-line" }}>
-              {lang === "fr" ? "Une question ?\nNous sommes là." : "A question?\nWe're here."}
+            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 18, lineHeight: 1.15, color: "#0A0A0A" }}>
+              {lang === "fr" ? "Une question ? Nous sommes là." : "A question? We're here."}
             </h2>
             <p style={{ fontSize: 17, lineHeight: 1.75, color: "rgb(61,61,61)", marginBottom: 32 }}>
               {lang === "fr"
