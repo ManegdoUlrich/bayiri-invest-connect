@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { partnersApi } from "@/api/partners";
-import { Search, Plus, Pencil, Trash2, Building2, Scale, FileText, Home, HelpCircle, Image, X, ExternalLink } from "lucide-react";
+import { Search, Plus, Pencil, Trash2, Building2, Scale, FileText, Home, HelpCircle, Image, X, ExternalLink, KeyRound, Copy, UserX } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -28,6 +28,41 @@ export default function AdminPartners() {
   const [showForm, setShowForm]     = useState(false);
   const [editing, setEditing]       = useState(null);
   const [form, setForm]             = useState(EMPTY_FORM);
+  // Comptes d'accès partenaire
+  const [accPartner, setAccPartner] = useState(null);
+  const [accounts, setAccounts]     = useState([]);
+  const [accForm, setAccForm]       = useState({ email: "", fullName: "" });
+  const [accError, setAccError]     = useState(null);
+  const [accSaving, setAccSaving]   = useState(false);
+  const [created, setCreated]       = useState(null);
+  const [copied, setCopied]         = useState(false);
+
+  const openAccounts = async (p) => {
+    setAccPartner(p); setAccounts([]); setCreated(null); setAccError(null);
+    setAccForm({ email: p.email || "", fullName: "" });
+    try { setAccounts(await partnersApi.listAccounts(p.id)); } catch (e) { setAccError(e.message); }
+  };
+  const createAccount = async () => {
+    setAccError(null); setAccSaving(true);
+    try {
+      const res = await partnersApi.createAccount(accPartner.id, accForm);
+      setAccounts(a => [...a, res.user]);
+      setCreated(res); setCopied(false);
+      setAccForm({ email: "", fullName: "" });
+    } catch (e) { setAccError(e.message || "Erreur"); }
+    finally { setAccSaving(false); }
+  };
+  const revokeAccount = async (u) => {
+    if (!confirm(`Retirer l'accès de ${u.email} ?`)) return;
+    try {
+      await partnersApi.revokeAccount(accPartner.id, u.id);
+      setAccounts(a => a.filter(x => x.id !== u.id));
+    } catch (e) { setAccError(e.message || "Erreur"); }
+  };
+  const copyCreds = async () => {
+    const text = `Adresse : ${window.location.origin}/login\nEmail : ${created.user.email}\nMot de passe provisoire : ${created.temporaryPassword}`;
+    try { await navigator.clipboard.writeText(text); setCopied(true); } catch { setCopied(false); }
+  };
   const [saving, setSaving]         = useState(false);
   // Réalisations
   const [realTab, setRealTab]       = useState(false); // true = on est sur l'onglet réalisations
@@ -185,6 +220,9 @@ export default function AdminPartners() {
                 <Button size="sm" variant="outline" className="flex-1" onClick={() => openEdit(p)}>
                   <Pencil className="w-3.5 h-3.5 mr-1" />Modifier
                 </Button>
+                <Button size="sm" variant="outline" onClick={() => openAccounts(p)} title="Comptes d'accès">
+                  <KeyRound className="w-3.5 h-3.5" />
+                </Button>
                 <Button size="sm" variant="outline" onClick={() => openRealizations(p)} title="Gérer les réalisations">
                   <Image className="w-3.5 h-3.5" />
                 </Button>
@@ -209,11 +247,72 @@ export default function AdminPartners() {
         )}
       </div>
 
+      {/* Comptes d'accès dialog */}
+      <Dialog open={!!accPartner} onOpenChange={v => { if (!v) setAccPartner(null); }}>
+        <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Comptes d'accès · {accPartner?.name}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-5 py-1">
+            <p className="text-sm text-muted-foreground">
+              Ces comptes permettent au partenaire de se connecter et de proposer plans, devis et échéanciers sur les projets qui lui sont confiés. Il ne voit ni les paiements, ni les rapports terrain.
+            </p>
+
+            {created && (
+              <div className="rounded-xl border border-[#DDDDD8] bg-[#F7F6F2] p-4 space-y-2">
+                <p className="text-sm font-semibold">Compte créé</p>
+                <p className="text-xs text-muted-foreground">Transmettez ces identifiants au partenaire. Le mot de passe ne sera plus affiché ensuite ; il pourra le changer dans ses paramètres.</p>
+                <div className="font-mono text-xs bg-white rounded-lg border border-[#EAEAE6] p-3 space-y-1 select-all break-all">
+                  <p>{created.user.email}</p>
+                  <p>{created.temporaryPassword}</p>
+                </div>
+                <Button size="sm" variant="outline" onClick={copyCreds}><Copy className="w-3.5 h-3.5 mr-1.5" />{copied ? "Copié" : "Copier les identifiants"}</Button>
+              </div>
+            )}
+
+            <div className="space-y-2">
+              {accounts.length === 0 && <p className="text-sm text-muted-foreground">Aucun compte pour l'instant.</p>}
+              {accounts.map(u => (
+                <div key={u.id} className="flex items-center gap-3 rounded-xl border border-border/60 px-3.5 py-2.5">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-medium truncate">{u.fullName || u.email}</p>
+                    <p className="text-xs text-muted-foreground truncate">{u.email}</p>
+                  </div>
+                  <Button size="sm" variant="ghost" className="text-destructive" onClick={() => revokeAccount(u)} title="Retirer l'accès">
+                    <UserX className="w-4 h-4" />
+                  </Button>
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-3 border-t border-border/50 pt-4">
+              <p className="text-sm font-semibold">Ajouter un accès</p>
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <Label>Email</Label>
+                  <Input className="mt-1" type="email" value={accForm.email} onChange={e => setAccForm(f => ({ ...f, email: e.target.value }))} placeholder="contact@entreprise.bf" />
+                </div>
+                <div>
+                  <Label>Nom de la personne</Label>
+                  <Input className="mt-1" value={accForm.fullName} onChange={e => setAccForm(f => ({ ...f, fullName: e.target.value }))} placeholder="Facultatif" />
+                </div>
+              </div>
+              {accError && <p className="text-sm text-destructive">{accError}</p>}
+              <div className="flex justify-end">
+                <Button onClick={createAccount} disabled={accSaving || !accForm.email.trim()}>
+                  {accSaving ? "Création..." : "Créer l'accès"}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* Réalisations dialog */}
       <Dialog open={!!detailPartner} onOpenChange={v => { if (!v) closeRealizations(); }}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Réalisations — {detailPartner?.name}</DialogTitle>
+            <DialogTitle>Réalisations · {detailPartner?.name}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-2">
             <Button size="sm" onClick={openRealCreate}><Plus className="w-3.5 h-3.5 mr-1.5" />Ajouter une réalisation</Button>

@@ -24,6 +24,9 @@ import AdminContractManager from './pages/admin/AdminContractManager'
 import AdminTasks from './pages/admin/AdminTasks'
 import AdminPartners from './pages/admin/AdminPartners'
 import PartnerProfile from './pages/PartnerProfile'
+import PartnerDashboard from './pages/partner/PartnerDashboard'
+import PartnerProject from './pages/partner/PartnerProject'
+import { homeFor } from './lib/roleHome'
 import AgentTasks from './pages/agent/AgentTasks'
 import AgentPhotos from './pages/agent/AgentPhotos'
 import Onboarding from './pages/Onboarding'
@@ -46,7 +49,7 @@ const PrivateRoute = ({ children, roles }) => {
     </div>
   )
   if (!isAuthenticated) return <Navigate to="/login" replace />
-  if (roles && !roles.includes(user?.role)) return <Navigate to="/dashboard" replace />
+  if (roles && !roles.includes(user?.role)) return <Navigate to={homeFor(user)} replace />
   return children
 }
 
@@ -80,9 +83,9 @@ const AuthenticatedApp = () => {
         {/* Client */}
         <Route path="/dashboard"    element={<PrivateRoute roles={['client', 'admin']}><ClientDashboard /></PrivateRoute>} />
         <Route path="/projects"     element={<PrivateRoute roles={['client', 'admin']}><ProjectsList /></PrivateRoute>} />
-        <Route path="/projects/:id" element={<PrivateRoute><ProjectDetail /></PrivateRoute>} />
+        <Route path="/projects/:id" element={<PrivateRoute roles={['client', 'agent', 'admin']}><ProjectDetail /></PrivateRoute>} />
         <Route path="/payments"     element={<PrivateRoute roles={['client', 'admin']}><ClientPayments /></PrivateRoute>} />
-        <Route path="/messages"     element={<PrivateRoute><ClientMessages /></PrivateRoute>} />
+        <Route path="/messages"     element={<PrivateRoute roles={['client', 'agent', 'admin']}><ClientMessages /></PrivateRoute>} />
         <Route path="/settings"     element={<PrivateRoute><Settings /></PrivateRoute>} />
 
         {/* Agent */}
@@ -91,6 +94,10 @@ const AuthenticatedApp = () => {
         <Route path="/agent/reports"  element={<PrivateRoute roles={['agent', 'admin']}><AgentReports /></PrivateRoute>} />
         <Route path="/agent/tasks"    element={<PrivateRoute roles={['agent', 'admin']}><AgentTasks /></PrivateRoute>} />
         <Route path="/agent/photos"   element={<PrivateRoute roles={['agent', 'admin']}><AgentPhotos /></PrivateRoute>} />
+
+        {/* Partenaire (entreprise BTP) */}
+        <Route path="/partner"              element={<PrivateRoute roles={['partner', 'admin']}><PartnerDashboard /></PrivateRoute>} />
+        <Route path="/partner/projects/:id" element={<PrivateRoute roles={['partner', 'admin']}><PartnerProject /></PrivateRoute>} />
 
         {/* Admin */}
         <Route path="/admin"           element={<PrivateRoute roles={['admin']}><AdminDashboard /></PrivateRoute>} />

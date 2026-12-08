@@ -15,6 +15,7 @@ import PhotoGallery from "../components/PhotoGallery";
 import ChatBox from "../components/ChatBox";
 import ContractSignModal from "../components/ContractSignModal";
 import ContractTab from "../components/ContractTab";
+import NegotiationPanel from "../components/NegotiationPanel";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 const statusLabels = {
@@ -195,6 +196,9 @@ export default function ProjectDetail() {
           <TabsTrigger value="reports" className="rounded-lg gap-2"><FileText className="w-4 h-4" />Rapports</TabsTrigger>
           <TabsTrigger value="payments" className="rounded-lg gap-2"><CreditCard className="w-4 h-4" />Paiements</TabsTrigger>
           <TabsTrigger value="contrat" className="rounded-lg gap-2"><Shield className="w-4 h-4" />Contrat</TabsTrigger>
+          {project.partnerId && user?.role !== "agent" && (
+            <TabsTrigger value="construction" className="rounded-lg gap-2"><Building2 className="w-4 h-4" />Plans et devis</TabsTrigger>
+          )}
           <TabsTrigger value="chat" className="rounded-lg gap-2"><MessageCircle className="w-4 h-4" />Chat</TabsTrigger>
         </TabsList>
 
@@ -440,6 +444,12 @@ export default function ProjectDetail() {
         <TabsContent value="contrat">
           <ContractTab project={project} onSign={() => setShowContract(true)} />
         </TabsContent>
+
+        {project.partnerId && user?.role !== "agent" && (
+          <TabsContent value="construction">
+            <NegotiationPanel projectId={project.id} />
+          </TabsContent>
+        )}
 
         <TabsContent value="chat">
           <ChatBox projectId={project.id} currentUserEmail={user?.email} />

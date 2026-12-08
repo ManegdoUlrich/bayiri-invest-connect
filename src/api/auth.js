@@ -5,4 +5,6 @@ export const authApi = {
   register: (email, password, fullName, role) =>
                                    api.post('/auth/register', { email, password, fullName, role }),
   me:       ()                 => api.get('/auth/me'),
+  changePassword: (currentPassword, newPassword) =>
+                                   api.post('/auth/change-password', { currentPassword, newPassword }),
 }

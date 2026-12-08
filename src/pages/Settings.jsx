@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { usersApi } from "@/api/users";
+import { authApi } from "@/api/auth";
 import { useAuth } from "@/lib/AuthContext";
-import { User, Save, Bell } from "lucide-react";
+import { User, Save, Bell, KeyRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,6 +17,25 @@ export default function Settings() {
   const [saved, setSaved] = useState(false);
   const [savingNotif, setSavingNotif] = useState(false);
   const [savedNotif, setSavedNotif] = useState(false);
+  const [pwd, setPwd] = useState({ current: "", next: "", confirm: "" });
+  const [pwdMsg, setPwdMsg] = useState(null);
+  const [savingPwd, setSavingPwd] = useState(false);
+
+  const changePassword = async () => {
+    setPwdMsg(null);
+    if (pwd.next.length < 8) return setPwdMsg({ error: true, text: "Au moins 8 caractères." });
+    if (pwd.next !== pwd.confirm) return setPwdMsg({ error: true, text: "Les deux mots de passe ne correspondent pas." });
+    setSavingPwd(true);
+    try {
+      await authApi.changePassword(pwd.current, pwd.next);
+      setPwd({ current: "", next: "", confirm: "" });
+      setPwdMsg({ error: false, text: "Mot de passe modifié." });
+    } catch (e) {
+      setPwdMsg({ error: true, text: e.message || "Erreur" });
+    } finally {
+      setSavingPwd(false);
+    }
+  };
 
   useEffect(() => {
     if (user) {
@@ -150,6 +170,31 @@ export default function Settings() {
 
         <Button onClick={saveNotif} disabled={savingNotif}>
           <Save className="w-4 h-4 mr-2" /> {savingNotif ? "Enregistrement..." : savedNotif ? "Sauvegardé ✓" : "Enregistrer les préférences"}
+        </Button>
+      </div>
+
+      <div className="bg-card rounded-2xl border border-border/50 p-6 space-y-5">
+        <div className="flex items-center gap-2">
+          <KeyRound className="w-5 h-5 text-muted-foreground" />
+          <h2 className="text-lg font-semibold">Mot de passe</h2>
+        </div>
+        <div className="grid sm:grid-cols-3 gap-4">
+          <div>
+            <Label>Mot de passe actuel</Label>
+            <Input type="password" autoComplete="current-password" className="mt-1" value={pwd.current} onChange={e => setPwd(p => ({ ...p, current: e.target.value }))} />
+          </div>
+          <div>
+            <Label>Nouveau mot de passe</Label>
+            <Input type="password" autoComplete="new-password" className="mt-1" value={pwd.next} onChange={e => setPwd(p => ({ ...p, next: e.target.value }))} />
+          </div>
+          <div>
+            <Label>Confirmation</Label>
+            <Input type="password" autoComplete="new-password" className="mt-1" value={pwd.confirm} onChange={e => setPwd(p => ({ ...p, confirm: e.target.value }))} />
+          </div>
+        </div>
+        {pwdMsg && <p className={`text-sm ${pwdMsg.error ? "text-destructive" : "text-emerald-700"}`}>{pwdMsg.text}</p>}
+        <Button onClick={changePassword} disabled={savingPwd || !pwd.current || !pwd.next}>
+          {savingPwd ? "Modification..." : "Changer le mot de passe"}
         </Button>
       </div>
     </div>

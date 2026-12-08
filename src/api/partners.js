@@ -13,6 +13,11 @@ export const partnersApi = {
   selectForProject: (projectId, partnerId) =>
     api.post(`/partners/projects/${projectId}/select`, { partnerId }),
 
+  // Comptes d'accès (admin)
+  listAccounts:  (partnerId)       => api.get(`/partners/${partnerId}/accounts`),
+  createAccount: (partnerId, data) => api.post(`/partners/${partnerId}/accounts`, data),
+  revokeAccount: (partnerId, uid)  => api.delete(`/partners/${partnerId}/accounts/${uid}`),
+
   // Réalisations
   addRealization:    (partnerId, data)      => api.post(`/partners/${partnerId}/realizations`, data),
   updateRealization: (partnerId, rid, data) => api.patch(`/partners/${partnerId}/realizations/${rid}`, data),
