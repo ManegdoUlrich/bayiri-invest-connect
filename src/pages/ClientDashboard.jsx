@@ -102,17 +102,13 @@ export default function ClientDashboard() {
     <div className="max-w-7xl mx-auto space-y-8">
       {/* Welcome */}
       <div className="relative overflow-hidden bg-card rounded-2xl border border-border/50 p-6 lg:p-8">
-        {/* Decorative background circles */}
-        <div className="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-primary/5 pointer-events-none" />
-        <div className="absolute -bottom-6 -right-4 w-28 h-28 rounded-full bg-secondary/5 pointer-events-none" />
-
         <div className="relative flex items-center justify-between gap-4">
           <div>
             <p className="text-sm text-muted-foreground font-medium mb-1">
               {new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}
             </p>
             <h1 className="text-2xl lg:text-3xl font-heading font-bold text-foreground">
-              {greeting}{firstName ? `, ${firstName}` : ""} 👋
+              {greeting}{firstName ? `, ${firstName}` : ""}
             </h1>
             <p className="text-muted-foreground mt-2 text-sm max-w-sm">
               {activeProjects.length > 0

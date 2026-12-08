@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useLang } from "@/lib/LangContext";
 import { Shield, Zap, CheckCircle, Eye, ArrowRight, ArrowLeft } from "lucide-react";
 
+const HERO_IMG = "https://d8j0ntlcm91z4.cloudfront.net/user_3Ecsq627sStwKzm5HgcVNMBPKAy/hf_20261102_231909_7e626f56-7232-44de-b0c2-bcc0bc859ec0.png";
 const G = "clamp(20px, 5vw, 60px)";
 const WRAP = { maxWidth: 1200, margin: "0 auto", paddingLeft: G, paddingRight: G };
 
@@ -10,15 +11,15 @@ const t = {
   fr: {
     back: "Retour à l'accueil",
     label: "Nos valeurs",
-    hero: "Ce que nous défendons.",
+    hero: "Ce que nous défendons",
     heroSub: "Bayiri Invest est né d'une conviction : la diaspora burkinabè mérite un partenaire de confiance, ancré sur le terrain, pour concrétiser ses projets au pays. Chaque choix que nous faisons, chaque process que nous construisons, chaque partenariat que nous forgeons est guidé par ces principes fondamentaux.",
     storyLabel: "Notre histoire",
-    storyTitle: "Né d'un manque. Construit pour durer.",
+    storyTitle: "Né d'un manque, construit pour durer",
     storyP1: "Comme beaucoup de membres de la diaspora burkinabè, les fondateurs de Bayiri Invest ont vécu de près la frustration d'investir à distance. Projets abandonnés, fonds mal utilisés, interlocuteurs peu fiables : les obstacles étaient nombreux, et les solutions, quasi inexistantes.",
-    storyP2: "En 2024, Manegdo Ulrich Doamba et Ouattara Abdoul Razack décident de changer cela. Leur idée : créer une plateforme qui met la technologie au service de la confiance. Pas un simple outil de gestion, mais un véritable partenaire de bout en bout, capable d'accompagner chaque investisseur depuis la signature jusqu'à la remise des clés.",
+    storyP2: "En 2024, Manegdo Ulrich DOAMBA et Abdoul Razack OUATTARA décident de changer cela. Leur idée : créer une plateforme qui met la technologie au service de la confiance. Pas un simple outil de gestion, mais un véritable partenaire de bout en bout, capable d'accompagner chaque investisseur depuis la signature jusqu'à la remise des clés.",
     storyP3: "Bayiri Invest, c'est le Burkina Faso vu de près, suivi de loin. Une promesse simple : vos projets avancent, vous êtes informé, votre argent est protégé.",
     valuesLabel: "Les 4 piliers",
-    valuesTitle: "Quatre principes, une plateforme.",
+    valuesTitle: "Quatre principes, une plateforme",
     valuesSub: "Chaque décision, chaque interaction, chaque rapport est évalué à l'aune de ces quatre valeurs. Elles ne sont pas des mots sur une page : elles sont le filtre à travers lequel nous choisissons nos agents, nos partenaires, nos processus.",
     values: [
       {
@@ -52,15 +53,15 @@ const t = {
   en: {
     back: "Back to home",
     label: "Our values",
-    hero: "What we stand for.",
+    hero: "What we stand for",
     heroSub: "Bayiri Invest was born from a conviction: the Burkinabè diaspora deserves a trusted partner, grounded on the field, to realize their projects back home. Every choice we make, every process we build, every partnership we forge is guided by these core principles.",
     storyLabel: "Our story",
-    storyTitle: "Born from a gap. Built to last.",
+    storyTitle: "Born from a gap, built to last",
     storyP1: "Like many members of the Burkinabè diaspora, Bayiri Invest's founders experienced firsthand the frustration of investing from abroad. Abandoned projects, misused funds, unreliable contacts: the obstacles were many, and the solutions, nearly nonexistent.",
-    storyP2: "In 2024, Manegdo Ulrich Doamba and Ouattara Abdoul Razack decided to change that. Their idea: build a platform that puts technology at the service of trust. Not just a management tool, but a true end-to-end partner, capable of accompanying every investor from signing to handover.",
+    storyP2: "In 2024, Manegdo Ulrich DOAMBA and Abdoul Razack OUATTARA decided to change that. Their idea: build a platform that puts technology at the service of trust. Not just a management tool, but a true end-to-end partner, capable of accompanying every investor from signing to handover.",
     storyP3: "Bayiri Invest is Burkina Faso seen up close, followed from afar. A simple promise: your projects move forward, you stay informed, your money is protected.",
     valuesLabel: "The 4 pillars",
-    valuesTitle: "Four principles, one platform.",
+    valuesTitle: "Four principles, one platform",
     valuesSub: "Every decision, every interaction, every report is evaluated against these four values. They are not words on a page: they are the filter through which we choose our agents, our partners, our processes.",
     values: [
       {
@@ -117,27 +118,29 @@ export default function NosValeurs() {
       </div>
 
       {/* Hero */}
-      <section style={{ background: "rgb(5,5,5)", paddingTop: 80, paddingBottom: 80 }}>
-        <div style={{ ...WRAP }}>
-          <p style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", margin: "0 0 20px" }}>{tx.label}</p>
-          <h1 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(2.2rem, 5vw, 4rem)", letterSpacing: "-0.03em", lineHeight: 1.1, color: "white", margin: "0 0 24px", maxWidth: 700 }}>
+      <section className="pg-hero" style={{ position: "relative", overflow: "hidden", background: "rgb(5,5,5)", paddingTop: 96, paddingBottom: 96 }}>
+        <div style={{ position: "absolute", inset: 0, backgroundImage: `url('${HERO_IMG}')`, backgroundSize: "cover", backgroundPosition: "center 40%" }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(100deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.38) 60%, rgba(0,0,0,0.15) 100%)" }} />
+        <div style={{ ...WRAP, position: "relative" }}>
+          <p style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgba(255,255,255,0.75)", margin: "0 0 20px" }}>{tx.label}</p>
+          <h1 className="pg-title" style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(2.2rem, 3.6vw, 3.6rem)", letterSpacing: "-0.03em", lineHeight: 1.1, color: "white", margin: "0 0 24px", textShadow: "0 2px 24px rgba(0,0,0,0.25)" }}>
             {tx.hero}
           </h1>
-          <p style={{ fontSize: 18, lineHeight: 1.8, color: "rgba(255,255,255,0.55)", margin: 0 }}>
+          <p style={{ fontSize: 18, lineHeight: 1.8, color: "rgba(255,255,255,0.88)", margin: 0, maxWidth: 760 }}>
             {tx.heroSub}
           </p>
         </div>
       </section>
 
       {/* Histoire */}
-      <section style={{ paddingTop: 100, paddingBottom: 100, background: "white" }}>
+      <section className="pg-section" style={{ paddingTop: 100, paddingBottom: 100, background: "white" }}>
         <div style={{ ...WRAP }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "start" }}>
+          <p style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgb(100,100,100)", margin: "0 0 16px" }}>{tx.storyLabel}</p>
+          <h2 className="pg-title" style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.6rem, 2.5vw, 2.4rem)", letterSpacing: "-0.02em", lineHeight: 1.15, color: "rgb(5,5,5)", margin: "0 0 48px" }}>
+            {tx.storyTitle}
+          </h2>
+          <div className="pg-stack-md" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 80, alignItems: "start" }}>
             <div>
-              <p style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgb(100,100,100)", margin: "0 0 16px" }}>{tx.storyLabel}</p>
-              <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.5vw, 2.6rem)", letterSpacing: "-0.02em", lineHeight: 1.15, color: "rgb(5,5,5)", margin: "0 0 32px" }}>
-                {tx.storyTitle}
-              </h2>
               {/* Timeline */}
               <div style={{ display: "flex", flexDirection: "column", gap: 0, borderLeft: "2px solid hsl(0,0%,88%)", paddingLeft: 24 }}>
                 {[tx.storyP1, tx.storyP2, tx.storyP3].map((p, i) => (
@@ -157,7 +160,7 @@ export default function NosValeurs() {
                   : "\"Investing from abroad shouldn't be an act of faith. It should be a documented, monitored, and secured act.\""}
               </p>
               <div>
-                <p style={{ fontSize: 14, fontWeight: 600, color: "white", margin: "0 0 4px" }}>Manegdo Ulrich Doamba</p>
+                <p style={{ fontSize: 14, fontWeight: 600, color: "white", margin: "0 0 4px" }}>Manegdo Ulrich DOAMBA</p>
                 <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", margin: 0 }}>
                   {lang === "fr" ? "Co-fondateur & Directeur Général" : "Co-founder & CEO"}
                 </p>
@@ -168,22 +171,22 @@ export default function NosValeurs() {
       </section>
 
       {/* Les 4 valeurs */}
-      <section style={{ paddingTop: 100, paddingBottom: 100, background: "rgb(248,248,248)" }}>
+      <section className="pg-section" style={{ paddingTop: 100, paddingBottom: 100, background: "rgb(248,248,248)" }}>
         <div style={{ ...WRAP }}>
-          <div style={{ maxWidth: 640, marginBottom: 72 }}>
+          <div style={{ marginBottom: 72 }}>
             <p style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgb(100,100,100)", margin: "0 0 16px" }}>{tx.valuesLabel}</p>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", lineHeight: 1.15, color: "rgb(5,5,5)", margin: "0 0 20px" }}>
+            <h2 className="pg-title" style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.6rem, 2.5vw, 2.4rem)", letterSpacing: "-0.02em", lineHeight: 1.15, color: "rgb(5,5,5)", margin: "0 0 20px" }}>
               {tx.valuesTitle}
             </h2>
-            <p style={{ fontSize: 17, lineHeight: 1.75, color: "rgb(80,80,80)", margin: 0 }}>{tx.valuesSub}</p>
+            <p style={{ fontSize: 17, lineHeight: 1.75, color: "rgb(80,80,80)", margin: 0, maxWidth: 640 }}>{tx.valuesSub}</p>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
             {tx.values.map((v, i) => {
               const Icon = ICONS[i];
               return (
-                <div key={v.title} style={{ background: "white", borderRadius: 20, border: "1px solid hsl(0,0%,91%)", padding: "40px 40px" }}>
-                  <div style={{ display: "grid", gridTemplateColumns: "56px 1fr 1fr", gap: 32, alignItems: "start" }}>
+                <div key={v.title} className="pg-value-card" style={{ background: "white", borderRadius: 20, border: "1px solid hsl(0,0%,91%)", padding: "40px 40px" }}>
+                  <div className="pg-value-grid" style={{ display: "grid", gridTemplateColumns: "56px 1fr 1fr", gap: 32, alignItems: "start" }}>
                     <div style={{ width: 48, height: 48, borderRadius: 14, background: "rgb(5,5,5)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                       <Icon style={{ width: 22, height: 22, color: "white" }} />
                     </div>

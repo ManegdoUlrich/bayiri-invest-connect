@@ -21,4 +21,8 @@ export default defineConfig({
     include: ['react', 'react-dom', 'react-dom/client', 'react-router-dom'],
     force: true,
   },
+  server: {
+    host: '127.0.0.1',
+    allowedHosts: true,
+  },
 })

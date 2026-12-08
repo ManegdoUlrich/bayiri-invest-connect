@@ -111,7 +111,7 @@ export default function AgentDashboard() {
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-3xl font-heading font-bold">
-            Bonjour{firstName ? `, ${firstName}` : ""} 🌍
+            Bonjour{firstName ? `, ${firstName}` : ""}
           </h1>
           <p className="text-muted-foreground mt-1 text-sm capitalize">{todayLabel}</p>
         </div>

@@ -160,7 +160,7 @@ export default function AdminDashboard() {
         <div className="bg-card rounded-2xl border border-border/50 p-6">
           <div className="mb-5">
             <h3 className="font-heading font-semibold text-lg">Revenus mensuels</h3>
-            <p className="text-muted-foreground text-xs mt-0.5">Paiements validés — 6 derniers mois</p>
+            <p className="text-muted-foreground text-xs mt-0.5">Paiements validés · 6 derniers mois</p>
           </div>
           <div className="h-[220px]">
             {stats.revenueData.length > 0 ? (

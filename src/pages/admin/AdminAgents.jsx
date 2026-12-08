@@ -205,7 +205,7 @@ export default function AdminAgents() {
                   </div>
 
                   {/* KPIs */}
-                  <div className="grid grid-cols-4 gap-3">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div className="bg-muted/30 rounded-xl p-3 text-center">
                       <p className="text-xl font-heading font-bold text-primary">{agentProjects.length}</p>
                       <p className="text-xs text-muted-foreground mt-0.5">Projets</p>

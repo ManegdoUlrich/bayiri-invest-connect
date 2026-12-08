@@ -34,15 +34,15 @@ PRESTATIONS INCLUSES :
 5. Reporting régulier et accès à la plateforme de suivi en temps réel
 
 ENGAGEMENTS DU MANDATAIRE (Bayiri Invest) :
-— Diligence et transparence dans la gestion du projet
-— Communication régulière et réactive avec le mandant
-— Respect des délais contractuels convenus
-— Confidentialité des informations du client
+• Diligence et transparence dans la gestion du projet
+• Communication régulière et réactive avec le mandant
+• Respect des délais contractuels convenus
+• Confidentialité des informations du client
 
 ENGAGEMENTS DU MANDANT (Client) :
-— Règlement des honoraires selon l'échéancier convenu
-— Fourniture des documents nécessaires en temps voulu
-— Coopération dans les décisions importantes du projet
+• Règlement des honoraires selon l'échéancier convenu
+• Fourniture des documents nécessaires en temps voulu
+• Coopération dans les décisions importantes du projet
 
 DURÉE :
 Du ${project?.startDate || "date de début"} au ${project?.endDate || "date de fin prévue"}
@@ -206,7 +206,7 @@ export default function ContractSignModal({ project, open, onClose, onSigned }) 
               </label>
               <div className="flex items-center gap-3 text-xs text-muted-foreground bg-muted/30 rounded-xl p-3">
                 <Shield className="w-4 h-4 text-primary shrink-0" />
-                Signature sécurisée — date, heure et adresse IP enregistrées comme preuve juridique
+                Signature sécurisée : date, heure et adresse IP enregistrées comme preuve juridique
               </div>
             </div>
           ) : (

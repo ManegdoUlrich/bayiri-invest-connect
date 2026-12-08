@@ -110,7 +110,7 @@ export default function AgentPhotos() {
         {location
           ? `Position capturée : ${location.lat.toFixed(4)}, ${location.lng.toFixed(4)}`
           : locError
-          ? "Géolocalisation indisponible — photos sans coordonnées GPS"
+          ? "Géolocalisation indisponible : photos sans coordonnées GPS"
           : "Récupération de la position GPS..."}
       </div>
 
@@ -123,7 +123,7 @@ export default function AgentPhotos() {
           </SelectTrigger>
           <SelectContent>
             {projects.map((p) => (
-              <SelectItem key={p.id} value={p.id}>{p.title} — {p.city}</SelectItem>
+              <SelectItem key={p.id} value={p.id}>{p.title} · {p.city}</SelectItem>
             ))}
           </SelectContent>
         </Select>

@@ -69,15 +69,15 @@
     --shadow-lg:  0 12px 32px hsla(0,0%,0%,0.10), 0 4px 8px hsla(0,0%,0%,0.06);
     --shadow-xl:  0 20px 48px hsla(0,0%,0%,0.14), 0 8px 16px hsla(0,0%,0%,0.08);
 
-    /* ── Sidebar — Noir Qonto ───────────────────────────────── */
-    --sidebar-background:           0 0% 5%;
-    --sidebar-foreground:           0 0% 90%;
-    --sidebar-primary:              0 0% 12%;
-    --sidebar-primary-foreground:   0 0% 96%;
-    --sidebar-accent:               0 0% 10%;
-    --sidebar-accent-foreground:    0 0% 90%;
-    --sidebar-border:               0 0% 12%;
-    --sidebar-ring:                 0 0% 55%;
+    /* ── Sidebar claire ───────────────────────────────── */
+    --sidebar-background:           0 0% 100%;
+    --sidebar-foreground:           0 0% 5%;
+    --sidebar-primary:              0 0% 5%;
+    --sidebar-primary-foreground:   0 0% 98%;
+    --sidebar-accent:               45 12% 94%;
+    --sidebar-accent-foreground:    0 0% 5%;
+    --sidebar-border:               45 9% 90%;
+    --sidebar-ring:                 0 0% 5%;
   }
 
   .dark {
@@ -258,4 +258,17 @@
     from { opacity: 0; }
     to   { opacity: 1; }
   }
+}
+
+/* Pages vitrines : titres sur une ligne en desktop, grilles empilées sur mobile */
+.pg-title { text-wrap: balance; }
+@media (min-width: 1024px) { .pg-title { white-space: nowrap; } }
+@media (max-width: 1023px) {
+  .pg-stack-md { grid-template-columns: 1fr !important; gap: 40px !important; }
+}
+@media (max-width: 767px) {
+  .pg-section { padding-top: 64px !important; padding-bottom: 64px !important; }
+  .pg-hero { padding-top: 56px !important; padding-bottom: 56px !important; }
+  .pg-value-card { padding: 28px 22px !important; }
+  .pg-value-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
 }

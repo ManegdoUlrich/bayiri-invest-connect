@@ -133,7 +133,7 @@ export default function AdminContractManager() {
       <Dialog open={!!editProject} onOpenChange={() => setEditProject(null)}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle className="font-heading">Modifier le contrat — {editProject?.title}</DialogTitle>
+            <DialogTitle className="font-heading">Modifier le contrat : {editProject?.title}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4">
             <div>

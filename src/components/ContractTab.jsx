@@ -28,15 +28,15 @@ PRESTATIONS INCLUSES :
 5. Reporting régulier et accès à la plateforme de suivi en temps réel
 
 ENGAGEMENTS DU MANDATAIRE (Bayiri Invest) :
-— Diligence et transparence dans la gestion du projet
-— Communication régulière et réactive avec le mandant
-— Respect des délais contractuels convenus
-— Confidentialité des informations du client
+• Diligence et transparence dans la gestion du projet
+• Communication régulière et réactive avec le mandant
+• Respect des délais contractuels convenus
+• Confidentialité des informations du client
 
 ENGAGEMENTS DU MANDANT (Client) :
-— Règlement des honoraires selon l'échéancier convenu
-— Fourniture des documents nécessaires en temps voulu
-— Coopération dans les décisions importantes du projet
+• Règlement des honoraires selon l'échéancier convenu
+• Fourniture des documents nécessaires en temps voulu
+• Coopération dans les décisions importantes du projet
 
 DURÉE :
 Du ${project?.startDate ? new Date(project.startDate).toLocaleDateString("fr-FR") : "date de début"} au ${project?.endDate ? new Date(project.endDate).toLocaleDateString("fr-FR") : "date de fin prévue"}
@@ -95,7 +95,7 @@ export default function ContractTab({ project, onSign }) {
         <div className="flex items-center justify-between px-5 py-4 border-b border-border/50">
           <div className="flex items-center gap-2">
             <Shield className="w-4 h-4 text-primary" />
-            <span className="font-semibold text-sm">Contrat de prestation — {project?.title}</span>
+            <span className="font-semibold text-sm">Contrat de prestation : {project?.title}</span>
           </div>
           {isSigned && <Badge variant="outline" className="text-green-700 border-green-500/30 bg-green-500/5">Signé</Badge>}
           {isPending && <Badge variant="outline" className="text-amber-700 border-amber-500/30 bg-amber-500/5">En attente de signature</Badge>}
@@ -169,7 +169,7 @@ export default function ContractTab({ project, onSign }) {
             <PenLine className="w-4 h-4 mr-2" /> Signer le contrat maintenant
           </Button>
           <p className="text-xs text-muted-foreground mt-2">
-            Signature sécurisée — votre IP et la date seront enregistrées
+            Signature sécurisée : votre IP et la date seront enregistrées
           </p>
         </div>
       )}

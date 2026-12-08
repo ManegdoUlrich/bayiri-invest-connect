@@ -291,7 +291,7 @@ export default function AgentReports() {
                 </Button>
               </div>
               {form.checklistItems.length === 0 && (
-                <p className="text-xs text-muted-foreground">Aucun élément — cliquez sur « Ajouter » pour créer une checklist.</p>
+                <p className="text-xs text-muted-foreground">Aucun élément. Cliquez sur « Ajouter » pour créer une checklist.</p>
               )}
               <div className="space-y-2 mt-2">
                 {form.checklistItems.map((item, i) => (

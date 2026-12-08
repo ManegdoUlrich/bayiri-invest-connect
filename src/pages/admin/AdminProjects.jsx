@@ -329,7 +329,7 @@ export default function AdminProjects() {
       {activeTab === "reporting" && (
         <div className="space-y-4">
           {/* Stats rapides */}
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="bg-card rounded-xl border border-border/50 p-4">
               <div className="flex items-center gap-2 mb-1">
                 <FileText className="w-4 h-4 text-purple-500" />

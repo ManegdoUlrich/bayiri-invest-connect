@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "@/lib/LangContext";
-import { Shield, MapPin, TrendingUp, Building2, ArrowRight, CheckCircle, Star, Users, Handshake, Flag, Zap, Eye, Mail, Phone } from "lucide-react";
+import { Shield, MapPin, TrendingUp, Building2, ArrowRight, CheckCircle, Star, Users, Handshake, Flag, Zap, Eye, Mail, Phone, Menu, X } from "lucide-react";
 
 const HERO_IMG = "https://d8j0ntlcm91z4.cloudfront.net/user_3Ecsq627sStwKzm5HgcVNMBPKAy/hf_20261102_231909_7e626f56-7232-44de-b0c2-bcc0bc859ec0.png";
 
@@ -27,7 +27,7 @@ const t = {
       trustpilot: "4,8 sur 5 · Trustpilot",
       line1: "Investissez",
       line2: "au pays",
-      line3: "en confiance.",
+      line3: "en confiance",
       subtitle: "Bayiri Invest accompagne la diaspora africaine dans ses projets immobiliers et commerciaux. Agents certifiés sur le terrain, suivi temps réel, contrats sécurisés.",
       cta: "Démarrer mon projet",
       ctaSub: "Comment ça marche",
@@ -35,23 +35,23 @@ const t = {
     trust: [
       { label: "Entreprise 100% Burkinabè", desc: "Fondée, gérée et ancrée au Burkina Faso" },
       { label: "Burkina & Diaspora réunis", desc: "Une équipe jeune, locale et internationale" },
-      { label: "Réseau de partenaires solide", desc: "Artisans, notaires, architectes et banques" },
+      { label: "Réseau de partenaires solide", desc: "Notaire, juriste, experts fonciers et BTP" },
     ],
-    featuresTitle: "Le terrain géré. Vous, informé.",
+    featuresTitle: "Le terrain géré, vous, informé",
     features: [
       { icon: MapPin, title: "Agent local dédié", desc: "Un représentant certifié sur le terrain pour défendre vos intérêts et coordonner chaque intervenant." },
       { icon: Building2, title: "Suivi de chantier", desc: "Photos géolocalisées, rapports hebdomadaires et mises à jour en temps réel directement sur votre tableau de bord." },
       { icon: TrendingUp, title: "Opportunités business", desc: "Identification de terrains, commerces et opportunités d'investissement adaptés à votre budget et vos objectifs." },
       { icon: Shield, title: "Sécurité juridique", desc: "Vérification des titres fonciers, accompagnement administratif et contrats électroniques sécurisés." },
     ],
-    howTitle: "Investir depuis l'étranger, simplement.",
+    howTitle: "Investir depuis l'étranger, simplement",
     steps: [
       { num: "01", title: "Créez votre compte", desc: "Inscription en 2 minutes. Décrivez votre projet et votre budget." },
       { num: "02", title: "Vous choisissez votre partenaire", desc: "Sélectionnez l'expert certifié qui prendra en charge votre projet." },
       { num: "03", title: "Suivez en temps réel", desc: "Rapports, photos, documents : tout est dans votre espace." },
       { num: "04", title: "Investissement sécurisé", desc: "Contrats électroniques et paiements gérés en toute sécurité." },
     ],
-    platformTitle: "Votre chantier, lisible depuis l'étranger.",
+    platformTitle: "Votre chantier, lisible depuis l'étranger",
     platformFeatures: [
       "Tableau de bord par projet",
       "Photos terrain géolocalisées",
@@ -60,13 +60,13 @@ const t = {
       "Notifications instantanées",
     ],
     platformCta: "Voir la plateforme",
-    testimonialsTitle: "Ils l'ont fait.",
+    testimonialsTitle: "Ils l'ont fait",
     testimonials: [
       { name: "Kofi Mensah", origin: "Londres, UK", text: "J'ai pu construire ma villa sans jamais me déplacer. Les rapports photo hebdomadaires m'ont donné une tranquillité d'esprit totale.", stars: 4 },
       { name: "Aminata Diallo", origin: "Paris, France", text: "Professionnalisme et transparence à chaque étape. Leur équipe a géré l'achat de mon terrain et toutes les démarches administratives.", stars: 5 },
       { name: "Jean-Baptiste Nkomo", origin: "Bruxelles, Belgique", text: "Avec Bayiri Invest, j'ai enfin trouvé un partenaire de confiance. Mon commerce tourne très bien depuis 6 mois.", stars: 5 },
     ],
-    finalCta: "Votre projet commence ici.",
+    finalCta: "Votre projet commence ici",
     finalCtaSub: "Un compte, un agent dédié, un suivi complet. La diaspora mérite mieux que les promesses.",
     finalCtaBtn: "Ouvrir un compte",
     footer: "© 2026 Bayiri Invest. Tous droits réservés.",
@@ -86,7 +86,7 @@ const t = {
       trustpilot: "4.8 out of 5 · Trustpilot",
       line1: "Invest",
       line2: "back home",
-      line3: "with confidence.",
+      line3: "with confidence",
       subtitle: "Bayiri Invest guides the African diaspora through real estate and commercial projects. Certified local agents, real-time tracking, secure contracts.",
       cta: "Start my project",
       ctaSub: "How it works",
@@ -94,23 +94,23 @@ const t = {
     trust: [
       { label: "100% Burkinabè company", desc: "Founded, operated and rooted in Burkina Faso" },
       { label: "Burkina & Diaspora together", desc: "A young, local and international team" },
-      { label: "Strong partner network", desc: "Builders, notaries, architects and banks" },
+      { label: "Strong partner network", desc: "Notary, legal counsel, land experts and builders" },
     ],
-    featuresTitle: "The ground managed. You, informed.",
+    featuresTitle: "The ground managed, you, informed",
     features: [
       { icon: MapPin, title: "Dedicated local agent", desc: "A certified representative on the ground to defend your interests and coordinate every party." },
       { icon: Building2, title: "Construction tracking", desc: "Geolocated photos, weekly reports and real-time updates directly on your dashboard." },
       { icon: TrendingUp, title: "Business opportunities", desc: "Land, shops and investment opportunities matched to your budget and goals." },
       { icon: Shield, title: "Legal protection", desc: "Land title verification, administrative support and secure electronic contracts." },
     ],
-    howTitle: "Investing from abroad, made simple.",
+    howTitle: "Investing from abroad, made simple",
     steps: [
       { num: "01", title: "Create your account", desc: "Sign up in 2 minutes. Describe your project and budget." },
       { num: "02", title: "You choose your partner", desc: "Select the certified expert who will take charge of your project." },
       { num: "03", title: "Track in real time", desc: "Reports, photos, documents: all in your personal space." },
       { num: "04", title: "Secured investment", desc: "Electronic contracts and payments managed securely." },
     ],
-    platformTitle: "Your site, readable from anywhere.",
+    platformTitle: "Your site, readable from anywhere",
     platformFeatures: [
       "Per-project dashboard",
       "Geolocated field photos",
@@ -119,13 +119,13 @@ const t = {
       "Instant notifications",
     ],
     platformCta: "See the platform",
-    testimonialsTitle: "They did it.",
+    testimonialsTitle: "They did it",
     testimonials: [
       { name: "Kofi Mensah", origin: "London, UK", text: "I built my villa without ever traveling. The weekly photo reports gave me total peace of mind.", stars: 5 },
       { name: "Aminata Diallo", origin: "Paris, France", text: "Professionalism and transparency at every step. Their team handled the land purchase and all admin.", stars: 5 },
       { name: "Jean-Baptiste Nkomo", origin: "Brussels, Belgium", text: "I finally found a trustworthy partner. My business has been running great for 6 months.", stars: 5 },
     ],
-    finalCta: "Your project starts here.",
+    finalCta: "Your project starts here",
     finalCtaSub: "One account, one dedicated agent, full tracking. The diaspora deserves better than promises.",
     finalCtaBtn: "Open an account",
     footer: "© 2026 Bayiri Invest. All rights reserved.",
@@ -142,6 +142,7 @@ export default function Landing() {
   const { lang, setLang: switchLang } = useLang();
   const tx = t[lang];
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -150,7 +151,39 @@ export default function Landing() {
   }, []);
 
   return (
-    <div style={{ background: "hsl(var(--background))", color: "hsl(var(--foreground))", fontFamily: "var(--font-body)" }}>
+    <div style={{ background: "hsl(var(--background))", color: "hsl(var(--foreground))", fontFamily: "var(--font-body)", overflowX: "clip" }}>
+      <style>{`
+        .lp-title { text-wrap: balance; }
+        .lp-burger, .lp-menu { display: none; }
+        @media (min-width: 1024px) { .lp-title { white-space: nowrap; } }
+        @media (max-width: 1023px) {
+          .lp-nav { display: none !important; }
+          .lp-burger { display: inline-flex !important; }
+          .lp-menu { display: flex !important; }
+          .lp-steps { grid-template-columns: repeat(2, 1fr) !important; row-gap: 44px !important; }
+          .lp-bento { grid-template-columns: 1fr 1fr !important; }
+          .lp-bento > div { grid-column: auto !important; grid-row: auto !important; }
+          .lp-bento > div:nth-child(2) { grid-column: 1 / -1 !important; order: -1; }
+          .lp-head { flex-wrap: wrap; gap: 20px; }
+          .lp-trust { grid-template-columns: 1fr !important; }
+          .lp-trust-item { padding: 16px 0 !important; border-right: none !important; border-bottom: 1px solid rgba(255,255,255,0.1); }
+          .lp-trust-item:last-child { border-bottom: none; }
+        }
+        @media (max-width: 767px) {
+          .lp-hide-sm { display: none !important; }
+          .lp-section { padding-top: 64px !important; padding-bottom: 64px !important; }
+          .lp-hero-content { padding-top: 116px !important; padding-bottom: 48px !important; }
+          .lp-hero-overlay { background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.38) 100%) !important; }
+          .lp-head { flex-direction: column; align-items: flex-start !important; }
+          .lp-bento { grid-template-columns: 1fr !important; }
+          .lp-opps { flex-direction: column !important; align-items: flex-start !important; padding: 28px 24px !important; gap: 24px !important; }
+          .lp-steps { grid-template-columns: 1fr !important; row-gap: 32px !important; }
+          .lp-cases { grid-template-columns: 1fr !important; }
+          .lp-cases > div { aspect-ratio: 4 / 3 !important; }
+          .lp-partners { grid-template-columns: 1fr !important; }
+          .lp-cta { padding-top: 88px !important; padding-bottom: 88px !important; }
+        }
+      `}</style>
 
       {/* ── Navbar — transparente sur le hero ───────────────── */}
       <header style={{
@@ -169,7 +202,7 @@ export default function Landing() {
           />
 
           {/* Liens de navigation centraux */}
-          <nav style={{ display: "flex", alignItems: "center", gap: 4, flex: 1, justifyContent: "center" }}>
+          <nav className="lp-nav" style={{ display: "flex", alignItems: "center", gap: 4, flex: 1, justifyContent: "center" }}>
             {[
               { label: tx.nav.solutions, href: "#solutions" },
               { label: tx.nav.howItWorks, href: "#comment" },
@@ -218,7 +251,7 @@ export default function Landing() {
 
           {/* Actions droites */}
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
-            <button onClick={() => switchLang(lang === "fr" ? "en" : "fr")}
+            <button className="lp-hide-sm" onClick={() => switchLang(lang === "fr" ? "en" : "fr")}
               style={{
                 fontSize: 12, fontWeight: 600, padding: "5px 10px", borderRadius: 6,
                 border: `1px solid ${scrolled ? "hsl(var(--border))" : "rgba(255,255,255,0.2)"}`,
@@ -229,7 +262,7 @@ export default function Landing() {
               }}>
               {lang === "fr" ? "EN" : "FR"}
             </button>
-            <Link to="/dashboard">
+            <Link to="/dashboard" className="lp-hide-sm">
               <button style={{
                 fontSize: 14, fontWeight: 500, padding: "8px 18px", borderRadius: 8,
                 border: `1px solid ${scrolled ? "hsl(var(--border))" : "rgba(255,255,255,0.25)"}`,
@@ -243,16 +276,43 @@ export default function Landing() {
             <Link to="/register">
               <button style={{
                 fontSize: 14, fontWeight: 600, padding: "8px 20px", borderRadius: 8,
-                background: "white", color: "hsl(0,0%,5%)",
-                border: "none", cursor: "pointer", transition: "opacity 0.15s", whiteSpace: "nowrap",
+                background: scrolled ? "#0A0A0A" : "white", color: scrolled ? "white" : "hsl(0,0%,5%)",
+                border: "none", cursor: "pointer", transition: "opacity 0.15s, background 0.3s, color 0.3s", whiteSpace: "nowrap",
               }}
                 onMouseEnter={e => e.currentTarget.style.opacity = "0.88"}
                 onMouseLeave={e => e.currentTarget.style.opacity = "1"}>
                 {tx.nav.start}
               </button>
             </Link>
+            <button className="lp-burger" onClick={() => setMenuOpen(o => !o)} aria-label="Menu" aria-expanded={menuOpen}
+              style={{ alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: 8, border: `1px solid ${scrolled ? "hsl(var(--border))" : "rgba(255,255,255,0.25)"}`, background: "transparent", color: scrolled ? "hsl(var(--foreground))" : "white", cursor: "pointer" }}>
+              {menuOpen ? <X style={{ width: 18, height: 18 }} /> : <Menu style={{ width: 18, height: 18 }} />}
+            </button>
           </div>
         </div>
+
+        {menuOpen && (
+          <div className="lp-menu" style={{ flexDirection: "column", margin: "0 12px", padding: 8, background: "white", borderRadius: 14, border: "1px solid #EAEAE6", boxShadow: "0 16px 40px rgba(0,0,0,0.18)" }}>
+            {[
+              { label: tx.nav.solutions, href: "#solutions" },
+              { label: tx.nav.howItWorks, href: "#comment" },
+              { label: tx.nav.testimonials, href: "#avis" },
+              { label: tx.nav.contact, href: "#contact" },
+              { label: tx.nav.values, to: "/nos-valeurs" },
+              { label: tx.nav.team, to: "/equipe" },
+              { label: tx.nav.login, to: "/dashboard" },
+            ].map(l => {
+              const s = { display: "block", padding: "13px 14px", borderRadius: 8, fontSize: 15, fontWeight: 500, color: "#0A0A0A", textDecoration: "none" };
+              return l.href
+                ? <a key={l.label} href={l.href} style={s} onClick={() => setMenuOpen(false)}>{l.label}</a>
+                : <Link key={l.label} to={l.to} style={s} onClick={() => setMenuOpen(false)}>{l.label}</Link>;
+            })}
+            <button onClick={() => { switchLang(lang === "fr" ? "en" : "fr"); setMenuOpen(false); }}
+              style={{ textAlign: "left", padding: "13px 14px", borderRadius: 8, fontSize: 15, fontWeight: 500, color: "#5A5A54", background: "#F7F6F2", border: "none", cursor: "pointer", marginTop: 4 }}>
+              {lang === "fr" ? "English" : "Français"}
+            </button>
+          </div>
+        )}
       </header>
 
       {/* ── Hero ─────────────────────────────────────────────── */}
@@ -262,38 +322,33 @@ export default function Landing() {
           position: "absolute", inset: 0,
           backgroundImage: `url('${HERO_IMG}')`,
           backgroundSize: "cover", backgroundPosition: "center",
-          opacity: 0.5,
         }} />
-        {/* Overlay doux — laisse la photo respirer partout */}
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.25) 100%)" }} />
-        {/* Gradient bas pour transition douce */}
-        <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 200, background: "linear-gradient(to top, hsl(0,0%,2%), transparent)" }} />
+        <div className="lp-hero-overlay" style={{ position: "absolute", inset: 0, background: "linear-gradient(100deg, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0.32) 55%, rgba(0,0,0,0.08) 100%)" }} />
+        <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 220, background: "linear-gradient(to top, rgba(0,0,0,0.55), transparent)" }} />
 
-        {/* Contenu — texte ancré à gauche, photo de fond sur toute la largeur */}
-        <div style={{
+        <div className="lp-hero-content" style={{
           position: "relative",
           flex: 1,
           paddingLeft: G, paddingRight: G,
           paddingTop: 160, paddingBottom: 80,
         }}>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: 660 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", maxWidth: 1000 }}>
             {/* Label editorial */}
-            <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: 28 }}>
+            <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.75)", marginBottom: 28 }}>
               {lang === "fr" ? "Investissement · Diaspora · Burkina Faso" : "Investment · Diaspora · Burkina Faso"}
             </p>
 
-            {/* Titre — 2 lignes */}
-            <h1 style={{
+            <h1 className="lp-title" style={{
               fontFamily: "var(--font-heading)",
-              fontSize: "clamp(3rem, 4.5vw, 4.8rem)",
-              lineHeight: 1.06, letterSpacing: "-0.03em", fontWeight: 700,
+              fontSize: "clamp(2.2rem, 3.2vw, 3.6rem)",
+              lineHeight: 1.08, letterSpacing: "-0.03em", fontWeight: 700,
               margin: "0 0 22px 0", textAlign: "left",
+              textShadow: "0 2px 24px rgba(0,0,0,0.25)",
             }}>
-              {tx.hero.line1}<br />
-              {tx.hero.line2} {tx.hero.line3}
+              {tx.hero.line1} {tx.hero.line2} {tx.hero.line3}
             </h1>
 
-            <p style={{ fontSize: "clamp(15px, 1.3vw, 18px)", color: "rgba(255,255,255,0.65)", lineHeight: 1.7, margin: "0 0 38px 0", textAlign: "left", maxWidth: 480 }}>
+            <p style={{ fontSize: "clamp(15px, 1.2vw, 17px)", color: "rgba(255,255,255,0.88)", lineHeight: 1.7, margin: "0 0 38px 0", textAlign: "left", maxWidth: 580 }}>
               {tx.hero.subtitle}
             </p>
 
@@ -320,11 +375,11 @@ export default function Landing() {
 
         {/* ── Barre de confiance — style Qonto ──────────────── */}
         <div style={{ position: "relative", borderTop: "1px solid rgba(255,255,255,0.08)" }}>
-          <div style={{ ...WRAP, display: "grid", gridTemplateColumns: "repeat(3, 1fr)" }}>
+          <div className="lp-trust" style={{ ...WRAP, display: "grid", gridTemplateColumns: "repeat(3, 1fr)" }}>
             {tx.trust.map((item, i) => {
               const Icon = TRUST_ICONS[i];
               return (
-                <div key={item.label} style={{
+                <div key={item.label} className="lp-trust-item" style={{
                   display: "flex", alignItems: "center", gap: 14,
                   paddingTop: 24, paddingBottom: 24,
                   paddingRight: i < 2 ? 24 : 0,
@@ -338,7 +393,7 @@ export default function Landing() {
                   </div>
                   <div>
                     <p style={{ fontSize: 16, fontWeight: 700, color: "white", margin: "0 0 4px 0", lineHeight: 1.25 }}>{item.label}</p>
-                    <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", margin: 0, lineHeight: 1.45 }}>{item.desc}</p>
+                    <p style={{ fontSize: 13, color: "rgba(255,255,255,0.78)", margin: 0, lineHeight: 1.45 }}>{item.desc}</p>
                   </div>
                 </div>
               );
@@ -348,11 +403,11 @@ export default function Landing() {
       </section>
 
       {/* ── Features — bento lumineux ─────────────────────────── */}
-      <section id="solutions" style={{ background: "#F7F6F2", paddingTop: 100, paddingBottom: 100 }}>
+      <section id="solutions" className="lp-section" style={{ background: "#F7F6F2", paddingTop: 100, paddingBottom: 100 }}>
         <div style={{ paddingLeft: G, paddingRight: G, maxWidth: 1200, margin: "0 auto" }}>
           {/* Header */}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 40 }}>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(2rem, 3.5vw, 3.2rem)", letterSpacing: "-0.03em", color: "#0A0A0A", lineHeight: 1.1, margin: 0, maxWidth: 640 }}>
+          <div className="lp-head" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 40 }}>
+            <h2 className="lp-title" style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(1.8rem, 2.5vw, 2.8rem)", letterSpacing: "-0.03em", color: "#0A0A0A", lineHeight: 1.1, margin: 0 }}>
               {tx.featuresTitle}
             </h2>
             <Link to="/register" style={{ textDecoration: "none", flexShrink: 0 }}>
@@ -365,7 +420,7 @@ export default function Landing() {
           </div>
 
           {/* Bento grid — 3 colonnes */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gridTemplateRows: "auto auto", gap: 12 }}>
+          <div className="lp-bento" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gridTemplateRows: "auto auto", gap: 12 }}>
 
             {/* Carte 1 — Agent local — col 1, row 1 */}
             <div style={{ gridColumn: "1", gridRow: "1", background: "white", borderRadius: 20, border: "1px solid #EAEAE6", padding: "32px 28px", display: "flex", flexDirection: "column", gap: 20, minHeight: 220, boxShadow: "0 1px 4px rgba(0,0,0,0.05)" }}>
@@ -429,7 +484,7 @@ export default function Landing() {
           </div>
 
           {/* Carte large — Opportunités — pleine largeur en bas */}
-          <div style={{ marginTop: 12, background: "white", borderRadius: 20, border: "1px solid #EAEAE6", padding: "36px 40px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 40, boxShadow: "0 1px 4px rgba(0,0,0,0.05)" }}>
+          <div className="lp-opps" style={{ marginTop: 12, background: "white", borderRadius: 20, border: "1px solid #EAEAE6", padding: "36px 40px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 40, boxShadow: "0 1px 4px rgba(0,0,0,0.05)" }}>
             <div style={{ flex: 1 }}>
               <div style={{ width: 40, height: 40, borderRadius: 10, background: "#F0EFEB", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20 }}>
                 <TrendingUp style={{ width: 18, height: 18, color: "#555550" }} />
@@ -455,12 +510,12 @@ export default function Landing() {
       </section>
 
       {/* ── How it works ─────────────────────────────────────── */}
-      <section id="comment" style={{ background: "white", paddingTop: 100, paddingBottom: 100 }}>
+      <section id="comment" className="lp-section" style={{ background: "white", paddingTop: 100, paddingBottom: 100 }}>
         <div style={{ ...WRAP }}>
-          <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 56, lineHeight: 1.15, color: "#0A0A0A" }}>
+          <h2 className="lp-title" style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.6rem, 2.5vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 56, lineHeight: 1.15, color: "#0A0A0A" }}>
             {tx.howTitle}
           </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 32 }}>
+          <div className="lp-steps" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 32 }}>
             {tx.steps.map((step, i) => (
               <div key={step.num}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 28 }}>
@@ -476,11 +531,11 @@ export default function Landing() {
       </section>
 
       {/* ── Use cases — 3 grandes cartes photo style Qonto ──── */}
-      <section style={{ background: "hsl(0,0%,2%)", paddingTop: 100, paddingBottom: 100 }}>
+      <section className="lp-section" style={{ background: "hsl(0,0%,2%)", paddingTop: 100, paddingBottom: 100 }}>
         <div style={{ paddingLeft: G, paddingRight: G }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 48, maxWidth: 1200, margin: "0 auto 48px" }}>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", color: "white", lineHeight: 1.15, margin: 0 }}>
-              {lang === "fr" ? "Vos projets, concrétisés." : "Your projects, realized."}
+          <div className="lp-head" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 48, maxWidth: 1200, margin: "0 auto 48px" }}>
+            <h2 className="lp-title" style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.6rem, 2.5vw, 2.4rem)", letterSpacing: "-0.02em", color: "white", lineHeight: 1.15, margin: 0 }}>
+              {lang === "fr" ? "Vos projets, concrétisés" : "Your projects, realized"}
             </h2>
             <Link to="/register" style={{ textDecoration: "none", flexShrink: 0 }}>
               <button style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 20px", borderRadius: 8, border: "1px solid rgba(255,255,255,0.2)", background: "transparent", color: "rgba(255,255,255,0.8)", fontSize: 14, fontWeight: 500, cursor: "pointer", whiteSpace: "nowrap" }}>
@@ -490,7 +545,7 @@ export default function Landing() {
           </div>
 
           {/* 3 cartes photo */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16, maxWidth: 1200, margin: "0 auto" }}>
+          <div className="lp-cases" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16, maxWidth: 1200, margin: "0 auto" }}>
             {[
               { img: USE_CASE_IMGS[0], label: lang === "fr" ? "Construction" : "Construction", desc: lang === "fr" ? "Immobilier résidentiel & commercial" : "Residential & commercial real estate" },
               { img: USE_CASE_IMGS[1], label: lang === "fr" ? "Commerce" : "Business", desc: lang === "fr" ? "Boutiques, restaurants, PME" : "Shops, restaurants, SMEs" },
@@ -523,12 +578,14 @@ export default function Landing() {
       </section>
 
       {/* ── Platform ─────────────────────────────────────────── */}
-      <section style={{ background: "white", paddingTop: 100, paddingBottom: 100 }}>
-        <div style={{ ...WRAP, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 72, alignItems: "center" }}>
+      <section className="lp-section" style={{ background: "white", paddingTop: 100, paddingBottom: 100 }}>
+        <div style={{ ...WRAP }}>
+          <h2 className="lp-title" style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.6rem, 2.5vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 48, lineHeight: 1.15, color: "#0A0A0A" }}>
+            {tx.platformTitle}
+          </h2>
+        </div>
+        <div style={{ ...WRAP, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: 72, alignItems: "center" }}>
           <div>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 32, lineHeight: 1.15, color: "#0A0A0A" }}>
-              {tx.platformTitle}
-            </h2>
             <ul style={{ listStyle: "none", padding: 0, margin: "0 0 40px 0", display: "flex", flexDirection: "column", gap: 0 }}>
               {tx.platformFeatures.map((f, i) => (
                 <li key={f} style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 15, color: "rgb(61,61,61)", padding: "13px 0", borderBottom: "1px solid hsl(0,0%,91%)" }}>
@@ -605,12 +662,12 @@ export default function Landing() {
       </section>
 
       {/* ── Testimonials ─────────────────────────────────────── */}
-      <section id="avis" style={{ background: "#F7F6F2", paddingTop: 100, paddingBottom: 100 }}>
+      <section id="avis" className="lp-section" style={{ background: "#F7F6F2", paddingTop: 100, paddingBottom: 100 }}>
         <div style={{ ...WRAP }}>
-          <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 48, color: "#0A0A0A" }}>
+          <h2 className="lp-title" style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.6rem, 2.5vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 48, color: "#0A0A0A" }}>
             {tx.testimonialsTitle}
           </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: 16 }}>
             {tx.testimonials.map(t => (
               <div key={t.name} style={{ background: "white", border: "1px solid #EAEAE6", borderRadius: 20, padding: "32px 28px", display: "flex", flexDirection: "column", gap: 18, boxShadow: "0 1px 4px rgba(0,0,0,0.05)" }}>
                 <div style={{ display: "flex", gap: 3 }}>
@@ -633,16 +690,16 @@ export default function Landing() {
       </section>
 
       {/* ── Missions & Valeurs ───────────────────────────────── */}
-      <section style={{ background: "white", paddingTop: 100, paddingBottom: 100 }}>
+      <section className="lp-section" style={{ background: "white", paddingTop: 100, paddingBottom: 100 }}>
         <div style={{ ...WRAP }}>
-          <div style={{ maxWidth: 640, marginBottom: 56 }}>
+          <div style={{ marginBottom: 56 }}>
             <p style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "rgb(100,100,100)", marginBottom: 14, margin: "0 0 14px" }}>
               {lang === "fr" ? "Nos valeurs" : "Our values"}
             </p>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", lineHeight: 1.15, color: "rgb(5,5,5)", margin: "0 0 18px" }}>
-              {lang === "fr" ? "Ce qui nous anime." : "What drives us."}
+            <h2 className="lp-title" style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.6rem, 2.5vw, 2.4rem)", letterSpacing: "-0.02em", lineHeight: 1.15, color: "rgb(5,5,5)", margin: "0 0 18px" }}>
+              {lang === "fr" ? "Ce qui nous anime" : "What drives us"}
             </h2>
-            <p style={{ fontSize: 17, lineHeight: 1.75, color: "rgb(80,80,80)", margin: 0 }}>
+            <p style={{ fontSize: 17, lineHeight: 1.75, color: "rgb(80,80,80)", margin: 0, maxWidth: 640 }}>
               {lang === "fr"
                 ? "Bayiri Invest est né d'une conviction simple : la diaspora mérite un partenaire de confiance pour concrétiser ses projets au pays. Chaque décision, chaque process, chaque interaction reflète ces valeurs fondamentales."
                 : "Bayiri Invest was born from a simple belief: the diaspora deserves a trusted partner to realize their projects back home. Every decision, every process, every interaction reflects these core values."}
@@ -655,7 +712,7 @@ export default function Landing() {
               {lang === "fr" ? "Lire nos valeurs" : "Read our values"} <ArrowRight style={{ width: 14, height: 14 }} />
             </Link>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 24 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 24 }}>
             {[
               {
                 Icon: Shield,
@@ -693,19 +750,19 @@ export default function Landing() {
       </section>
 
       {/* ── Équipe & Partenaires ─────────────────────────────── */}
-      <section id="equipe" style={{ background: "#F7F6F2", paddingTop: 100, paddingBottom: 100 }}>
+      <section id="equipe" className="lp-section" style={{ background: "#F7F6F2", paddingTop: 100, paddingBottom: 100 }}>
         <div style={{ ...WRAP }}>
-          <div style={{ maxWidth: 640, marginBottom: 64 }}>
+          <div style={{ marginBottom: 64 }}>
             <p style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", color: "#888882", margin: "0 0 14px" }}>
               {lang === "fr" ? "L'équipe" : "The team"}
             </p>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", lineHeight: 1.15, color: "#0A0A0A", margin: "0 0 18px" }}>
-              {lang === "fr" ? "Des personnes derrière chaque projet." : "Real people behind every project."}
+            <h2 className="lp-title" style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.6rem, 2.5vw, 2.4rem)", letterSpacing: "-0.02em", lineHeight: 1.15, color: "#0A0A0A", margin: "0 0 18px" }}>
+              {lang === "fr" ? "Des personnes derrière chaque projet" : "Real people behind every project"}
             </h2>
-            <p style={{ fontSize: 17, lineHeight: 1.75, color: "#5A5A54", margin: "0 0 24px" }}>
+            <p style={{ fontSize: 17, lineHeight: 1.75, color: "#5A5A54", margin: "0 0 24px", maxWidth: 640 }}>
               {lang === "fr"
-                ? "Une équipe dirigeante engagée et un réseau de partenaires certifiés — juristes, notaires et entreprises BTP — pour concrétiser vos projets au Burkina Faso."
-                : "A committed leadership team and a network of certified partners — lawyers, notaries and construction firms — to bring your projects to life in Burkina Faso."}
+                ? "Une équipe dirigeante engagée et des partenaires clés (notaire, juriste et expert foncier), appuyés par des entreprises BTP, pour concrétiser vos projets au Burkina Faso."
+                : "A committed leadership team and key partners (notary, legal counsel and land expert), backed by construction companies, to bring your projects to life in Burkina Faso."}
             </p>
             <Link to="/equipe" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 600, color: "#0A0A0A", textDecoration: "none", border: "1px solid #DDDDD8", borderRadius: 8, padding: "9px 16px", background: "white" }}>
               {lang === "fr" ? "Voir l'équipe" : "Meet the team"} <ArrowRight style={{ width: 14, height: 14 }} />
@@ -716,17 +773,17 @@ export default function Landing() {
           <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "#AAAAAA", margin: "0 0 20px" }}>
             {lang === "fr" ? "Équipe dirigeante" : "Leadership"}
           </p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 16, marginBottom: 56 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: 16, marginBottom: 56 }}>
             {[
               {
                 initials: "MU",
-                name: "Manegdo Ulrich Doamba",
+                name: "Manegdo Ulrich DOAMBA",
                 role: lang === "fr" ? "Co-fondateur & Directeur Général" : "Co-founder & CEO",
                 desc: lang === "fr" ? "Expert en développement commercial et investissement immobilier au Burkina Faso. Vision stratégique, relations internationales." : "Expert in business development and real estate investment in Burkina Faso. Strategic vision, international relations.",
               },
               {
-                initials: "OA",
-                name: "Ouattara Abdoul Razack",
+                initials: "AR",
+                name: "Abdoul Razack OUATTARA",
                 role: lang === "fr" ? "Co-fondateur & Directeur des Opérations" : "Co-founder & COO",
                 desc: lang === "fr" ? "Spécialiste en gestion de projets et coordination terrain. Coordination des agents certifiés et suivi de qualité." : "Specialist in project management and field coordination. Coordination of certified agents and quality tracking.",
               },
@@ -746,26 +803,26 @@ export default function Landing() {
 
           {/* Partenaires */}
           <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "#AAAAAA", margin: "0 0 20px" }}>
-            {lang === "fr" ? "Réseau partenaires" : "Partner network"}
+            {lang === "fr" ? "Partenaires clés" : "Key partners"}
           </p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
+          <div className="lp-partners" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
             {[
               {
-                label: lang === "fr" ? "Juridique" : "Legal",
-                title: lang === "fr" ? "Cabinet juridique" : "Legal firm",
-                desc: lang === "fr" ? "Conseil en droit immobilier et commercial. Protection de vos intérêts à chaque étape." : "Counsel in real estate and commercial law. Protection of your interests at every stage.",
-                dot: "#4A7C59",
-              },
-              {
-                label: lang === "fr" ? "Notarial" : "Notarial",
-                title: lang === "fr" ? "Étude notariale" : "Notarial office",
-                desc: lang === "fr" ? "Authentification des actes fonciers et sécurisation de vos transactions. Conformité avec le droit burkinabè." : "Authentication of land deeds and securing your transactions. Compliance with Burkinabè law.",
+                label: lang === "fr" ? "Notaire" : "Notary",
+                title: "Maître KAM",
+                desc: lang === "fr" ? "Authentification des actes fonciers et des transferts de propriété. Chaque transaction est sécurisée selon le droit burkinabè." : "Authentication of land deeds and property transfers. Every transaction is secured under Burkinabè law.",
                 dot: "#7A5C38",
               },
               {
-                label: "BTP",
-                title: lang === "fr" ? "Entreprises BTP" : "Construction firms",
-                desc: lang === "fr" ? "Suivi technique, contrôle qualité et réalisation de vos projets. Experts certifiés sur le terrain." : "Technical monitoring, quality control and project delivery. Certified experts on the ground.",
+                label: lang === "fr" ? "Juriste · Contrats" : "Legal · Contracts",
+                title: "Alix DOAMBA",
+                desc: lang === "fr" ? "Rédaction et révision des contrats d'investissement. Protection de vos intérêts à chaque étape." : "Drafting and reviewing investment contracts. Protection of your interests at every stage.",
+                dot: "#4A7C59",
+              },
+              {
+                label: lang === "fr" ? "Foncier" : "Land",
+                title: "Gaoussou OUATTARA",
+                desc: lang === "fr" ? "Expert en vente et achat de terrain. Identification des parcelles, vérification foncière et négociation." : "Land sale and purchase expert. Plot sourcing, title checks and negotiation.",
                 dot: "#3A5C7A",
               },
             ].map(partner => (
@@ -785,12 +842,12 @@ export default function Landing() {
       </section>
 
       {/* ── Contact ──────────────────────────────────────────── */}
-      <section id="contact" style={{ background: "white", paddingTop: 100, paddingBottom: 100 }}>
-        <div style={{ ...WRAP, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 64, alignItems: "start" }}>
+      <section id="contact" className="lp-section" style={{ background: "white", paddingTop: 100, paddingBottom: 100 }}>
+        <div style={{ ...WRAP, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: 64, alignItems: "start" }}>
           <div>
             <p style={{ fontSize: 12, fontWeight: 600, color: "rgb(5,5,5)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 16 }}>Contact</p>
-            <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.8rem, 2.8vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 18, lineHeight: 1.15, color: "#0A0A0A" }}>
-              {lang === "fr" ? "Une question ? Nous sommes là." : "A question? We're here."}
+            <h2 className="lp-title" style={{ fontFamily: "var(--font-heading)", fontWeight: 600, fontSize: "clamp(1.6rem, 2.5vw, 2.4rem)", letterSpacing: "-0.02em", marginBottom: 18, lineHeight: 1.15, color: "#0A0A0A" }}>
+              {lang === "fr" ? "Une question ? Nous sommes là" : "A question? We're here"}
             </h2>
             <p style={{ fontSize: 17, lineHeight: 1.75, color: "rgb(61,61,61)", marginBottom: 32 }}>
               {lang === "fr"
@@ -839,17 +896,16 @@ export default function Landing() {
       </section>
 
       {/* ── CTA final ────────────────────────────────────────── */}
-      <section style={{ position: "relative", overflow: "hidden", color: "white", paddingTop: 130, paddingBottom: 130, textAlign: "center", background: "hsl(0,0%,3%)" }}>
+      <section className="lp-cta" style={{ position: "relative", overflow: "hidden", color: "white", paddingTop: 130, paddingBottom: 130, textAlign: "center", background: "hsl(0,0%,3%)" }}>
         {/* Photo background */}
-        <div style={{ position: "absolute", inset: 0, backgroundImage: `url('${HERO_IMG}')`, backgroundSize: "cover", backgroundPosition: "center 35%", opacity: 0.32 }} />
-        {/* Radial darkening at edges */}
-        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0,0,0,0.5) 100%)" }} />
+        <div style={{ position: "absolute", inset: 0, backgroundImage: `url('${HERO_IMG}')`, backgroundSize: "cover", backgroundPosition: "center 35%" }} />
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.5) 100%)" }} />
 
-        <div style={{ position: "relative", maxWidth: 600, margin: "0 auto", paddingLeft: G, paddingRight: G }}>
-          <h2 style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(2.5rem, 4.5vw, 3.8rem)", letterSpacing: "-0.03em", marginBottom: 18, lineHeight: 1.06 }}>
+        <div style={{ position: "relative", maxWidth: 900, margin: "0 auto", paddingLeft: G, paddingRight: G }}>
+          <h2 className="lp-title" style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "clamp(2.5rem, 4.5vw, 3.8rem)", letterSpacing: "-0.03em", marginBottom: 18, lineHeight: 1.06 }}>
             {tx.finalCta}
           </h2>
-          <p style={{ fontSize: 18, color: "rgba(255,255,255,0.5)", marginBottom: 52, lineHeight: 1.7, maxWidth: 460, margin: "0 auto 52px" }}>{tx.finalCtaSub}</p>
+          <p style={{ fontSize: 18, color: "rgba(255,255,255,0.88)", marginBottom: 52, lineHeight: 1.7, maxWidth: 460, margin: "0 auto 52px" }}>{tx.finalCtaSub}</p>
 
           {/* CTA button */}
           <div style={{ display: "inline-block", marginBottom: 48 }}>
@@ -863,7 +919,7 @@ export default function Landing() {
             </Link>
           </div>
 
-          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.3)", letterSpacing: "0.01em" }}>
+          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.7)", letterSpacing: "0.01em" }}>
             {lang === "fr" ? "Inscription gratuite · Aucun engagement" : "Free sign-up · No commitment"}
           </p>
         </div>

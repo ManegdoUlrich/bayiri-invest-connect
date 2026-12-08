@@ -140,7 +140,7 @@ export default function PaymentModal({ payment, open, onClose }) {
             >
               {stripeLoading
                 ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Redirection en cours…</>
-                : `Payer par carte — ${amountLabel}`}
+                : `Payer par carte · ${amountLabel}`}
             </Button>
           </TabsContent>
 
@@ -187,7 +187,7 @@ export default function PaymentModal({ payment, open, onClose }) {
             >
               {mmLoading
                 ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Redirection en cours…</>
-                : `Payer — ${amountLabel}`}
+                : `Payer · ${amountLabel}`}
             </Button>
           </TabsContent>
         </Tabs>

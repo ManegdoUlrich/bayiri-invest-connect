@@ -1,31 +1,15 @@
 import { cn } from "@/lib/utils";
 import { TrendingUp, TrendingDown } from "lucide-react";
 
+const NEUTRAL = "bg-[#F0EFEB] text-[#3A3A36]";
 const accentMap = {
-  default: "bg-primary/10 text-primary",
-  green:   "bg-emerald-500/10 text-emerald-600",
-  amber:   "bg-amber-500/10 text-amber-600",
-  blue:    "bg-blue-500/10 text-blue-600",
-  rose:    "bg-rose-500/10 text-rose-600",
-  violet:  "bg-violet-500/10 text-violet-600",
-  cyan:    "bg-cyan-500/10 text-cyan-600",
-};
-
-const borderMap = {
-  default: "border-l-primary",
-  green:   "border-l-emerald-500",
-  amber:   "border-l-amber-500",
-  blue:    "border-l-blue-500",
-  rose:    "border-l-rose-500",
-  violet:  "border-l-violet-500",
-  cyan:    "border-l-cyan-500",
+  rose:  "bg-rose-500/10 text-rose-600",
 };
 
 export default function StatCard({ icon: Icon, label, value, subtitle, trend, color = "default", className }) {
   return (
     <div className={cn(
-      "bg-card rounded-2xl p-5 border border-border/50 border-l-4 hover:shadow-lg transition-all duration-300 group",
-      borderMap[color] || borderMap.default,
+      "bg-card rounded-2xl p-5 border border-[#EAEAE6] shadow-[0_1px_4px_rgba(0,0,0,0.05)]",
       className
     )}>
       <div className="flex items-start justify-between gap-3">
@@ -48,7 +32,7 @@ export default function StatCard({ icon: Icon, label, value, subtitle, trend, co
           )}
         </div>
         {Icon && (
-          <div className={cn("w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110", accentMap[color] || accentMap.default)}>
+          <div className={cn("w-10 h-10 rounded-xl flex items-center justify-center shrink-0", accentMap[color] || NEUTRAL)}>
             <Icon className="w-5 h-5" />
           </div>
         )}
