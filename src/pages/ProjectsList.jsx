@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { CLIENT_FILTERS } from "@/lib/projectStatus";
 import { projectsApi } from "@/api/projects";
 import { useAuth } from "@/lib/AuthContext";
 import { useLang } from "@/lib/LangContext";
@@ -21,18 +22,14 @@ export default function ProjectsList() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
 
-  useEffect(() => {
-    async function load() {
-      const projs = await projectsApi.list();
-      setProjects(projs);
-      setLoading(false);
-    }
-    load();
-  }, []);
+  const load = async () => {
+    try { setProjects(await projectsApi.list()); } finally { setLoading(false); }
+  };
+  useEffect(() => { load(); }, []);
 
   const filtered = projects.filter(p => {
     const matchSearch = !search || p.title?.toLowerCase().includes(search.toLowerCase()) || p.city?.toLowerCase().includes(search.toLowerCase());
-    const matchStatus = statusFilter === "all" || p.status === statusFilter;
+    const matchStatus = statusFilter === "all" || CLIENT_FILTERS.find(f => f.value === statusFilter)?.statuses.includes(p.status);
     return matchSearch && matchStatus;
   });
 
@@ -69,10 +66,7 @@ export default function ProjectsList() {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">{tx.all_statuses}</SelectItem>
-            <SelectItem value="en_attente">{tx.status_en_attente}</SelectItem>
-            <SelectItem value="en_cours">{tx.status_en_cours}</SelectItem>
-            <SelectItem value="pause">{tx.status_pause}</SelectItem>
-            <SelectItem value="termine">{tx.status_termine}</SelectItem>
+            {CLIENT_FILTERS.map(f => <SelectItem key={f.value} value={f.value}>{f.label}</SelectItem>)}
           </SelectContent>
         </Select>
       </div>
@@ -88,7 +82,7 @@ export default function ProjectsList() {
           {tx.no_result}
         </div>
       )}
-      <CreateProjectFlow open={showCreate} onClose={() => setShowCreate(false)} onCreated={() => setShowCreate(false)} />
+      <CreateProjectFlow open={showCreate} onClose={() => setShowCreate(false)} onCreated={load} />
     </div>
   );
 }

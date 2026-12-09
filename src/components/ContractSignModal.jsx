@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { projectsApi } from "@/api/projects";
-import { sendNotification, notifMessages } from "@/lib/notifications";
 import { useAuth } from "@/lib/AuthContext";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -67,14 +66,6 @@ export default function ContractSignModal({ project, open, onClose, onSigned }) 
       const blob = await res.blob();
 
       const updated = await projectsApi.sign(project.id, blob);
-
-      await sendNotification({
-        userId: user.id,
-        type: "signature_done",
-        title: "Contrat signé avec succès",
-        message: notifMessages.signature_done(),
-        projectId: project.id,
-      });
 
       setCertInfo({
         signatureDate: updated.signatureDate,

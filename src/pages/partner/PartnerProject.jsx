@@ -34,6 +34,12 @@ export default function PartnerProject() {
             </div>
             {project.description && <p className="text-sm text-[#3A3A36] mt-3 max-w-2xl leading-relaxed whitespace-pre-wrap">{project.description}</p>}
           </div>
+          {project.needsBrief && (
+            <section className="rounded-2xl border border-[#EAEAE6] bg-white p-5">
+              <p className="text-[11px] uppercase tracking-[0.14em] text-[#5A5A54] font-semibold">Dossier de besoins du client</p>
+              <p className="text-sm leading-relaxed whitespace-pre-wrap mt-2">{project.needsBrief}</p>
+            </section>
+          )}
           <NegotiationPanel projectId={project.id} />
         </>
       )}

@@ -27,6 +27,11 @@ export const projectsApi = {
     return api.upload(`/projects/${id}/photos`, fd)
   },
 
+  // Parcours client
+  addMeeting:    (id, data)            => api.post(`/projects/${id}/meetings`, data),
+  updateMeeting: (id, meetingId, data) => api.patch(`/projects/${id}/meetings/${meetingId}`, data),
+  setShortlist:  (id, partners)        => api.put(`/projects/${id}/shortlist`, { partners }),
+
   updateMilestone: (projectId, milestoneId, data) =>
     api.patch(`/projects/${projectId}/milestones/${milestoneId}`, data),
 }

@@ -2,14 +2,9 @@ import { Link } from "react-router-dom";
 import { MapPin, Calendar, ChevronRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { STATUS_LABELS } from "@/lib/projectStatus";
 
-const statusLabels = {
-  en_attente: "En attente",
-  en_cours: "En cours",
-  pause: "En pause",
-  termine: "Terminé",
-  annule: "Annulé",
-};
+const statusLabels = STATUS_LABELS;
 
 const statusColors = {
   en_attente: "bg-yellow-500/10 text-yellow-600 border-yellow-500/20",
@@ -34,7 +29,7 @@ export default function ProjectCard({ project, linkPrefix = "/projects" }) {
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-          <Badge className={`absolute top-4 right-4 border ${statusColors[project.status] || ""}`}>
+          <Badge className={`absolute top-4 right-4 border ${statusColors[project.status] || "bg-white/90 text-[#0A0A0A] border-white/60"}`}>
             {statusLabels[project.status] || project.status}
           </Badge>
           <div className="absolute bottom-4 left-4 right-4">

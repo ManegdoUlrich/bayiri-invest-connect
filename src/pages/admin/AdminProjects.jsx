@@ -1,53 +1,33 @@
 import { useState, useEffect } from "react";
 import { projectsApi } from "@/api/projects";
 import { usersApi } from "@/api/users";
-import { Plus, Search, Edit, Trash2, PenLine, CheckCircle, ChevronRight, FileText, CreditCard, BarChart3, Inbox } from "lucide-react";
-import { sendNotification, notifMessages } from "@/lib/notifications";
+import { partnersApi } from "@/api/partners";
+import { Plus, Search, Edit, Trash2, PenLine, CheckCircle, ChevronRight, FileText, CreditCard, BarChart3, Inbox, FolderOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Link } from "react-router-dom";
+import { STATUS_LABELS, ADMIN_STATUS_GROUPS, pipelineFor, normalizeStatus } from "@/lib/projectStatus";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-// Phase 1 : pipeline commercial (soumission → paiement)
-const PIPELINE_COMMERCIAL = [
-  { value: "soumis",           label: "Soumis",           short: "Soumis" },
-  { value: "accepte",          label: "Accepté",          short: "Accepté" },
-  { value: "prise_de_contact", label: "Prise de contact", short: "Contact" },
-  { value: "contrat",          label: "Contrat",          short: "Contrat" },
-  { value: "paiement",         label: "Paiement",         short: "Paiement" },
-];
-
+// Phase 1 : de la demande à l'engagement (contrat, paiement)
+const COMMERCIAL_VALUES = ADMIN_STATUS_GROUPS.filter(g => ["Démarrage", "Construction", "Achat immobilier", "Engagement"].includes(g.label)).flatMap(g => g.items).concat("reunion_cadrage");
 // Phase 2 : suivi post-signature
-const PIPELINE_REPORTING = [
-  { value: "reporting", label: "Reporting", short: "Reporting" },
-  { value: "termine",   label: "Terminé",   short: "Terminé" },
-];
+const REPORTING_VALUES  = ["reporting", "termine"];
 
-const COMMERCIAL_VALUES = PIPELINE_COMMERCIAL.map(s => s.value);
-const REPORTING_VALUES  = PIPELINE_REPORTING.map(s => s.value);
-
-const statusLabels = {
-  brouillon:        "Brouillon",
-  soumis:           "Soumis",
-  accepte:          "Accepté",
-  prise_de_contact: "Prise de contact",
-  contrat:          "Contrat",
-  paiement:         "Paiement",
-  reporting:        "Reporting",
-  en_attente:       "En attente",
-  en_cours:         "En cours",
-  pause:            "En pause",
-  termine:          "Terminé",
-  annule:           "Annulé",
-};
+const statusLabels = STATUS_LABELS;
 
 const statusColors = {
   brouillon:        "bg-muted text-muted-foreground border-border",
   soumis:           "bg-blue-100 text-blue-700 border-blue-200",
   accepte:          "bg-indigo-100 text-indigo-700 border-indigo-200",
   prise_de_contact: "bg-violet-100 text-violet-700 border-violet-200",
+  dossier_besoins:  "bg-sky-100 text-sky-700 border-sky-200",
+  choix_partenaire: "bg-teal-100 text-teal-700 border-teal-200",
+  negociation:      "bg-fuchsia-100 text-fuchsia-700 border-fuchsia-200",
+  reunion_cadrage:  "bg-fuchsia-100 text-fuchsia-700 border-fuchsia-200",
   contrat:          "bg-purple-100 text-purple-700 border-purple-200",
   paiement:         "bg-amber-100 text-amber-700 border-amber-200",
   reporting:        "bg-cyan-100 text-cyan-700 border-cyan-200",
@@ -70,8 +50,10 @@ const emptyForm = {
   amountPaid: "", adminNotes: "", tags: [],
 };
 
+const stepsFor = (type) => pipelineFor(type).map(s => ({ value: s.status, short: s.label }));
+
 function PipelineStepper({ status, pipeline }) {
-  const idx = pipeline.findIndex(s => s.value === status);
+  const idx = pipeline.findIndex(s => s.value === normalizeStatus(status));
   if (idx < 0) return null;
   return (
     <div className="flex items-center gap-0">
@@ -115,8 +97,7 @@ function ProjectTable({ projects, onEdit, onRemove, onRequestSignature }) {
               <tr><td colSpan={6} className="p-8 text-center text-muted-foreground">Aucun projet dans cette catégorie</td></tr>
             )}
             {projects.map(p => {
-              const pipeline = COMMERCIAL_VALUES.includes(p.status) ? PIPELINE_COMMERCIAL
-                : REPORTING_VALUES.includes(p.status) ? PIPELINE_REPORTING : null;
+              const pipeline = stepsFor(p.type);
               return (
                 <tr key={p.id} className="border-b border-border/30 hover:bg-muted/20 transition-colors">
                   <td className="p-4">
@@ -137,7 +118,7 @@ function ProjectTable({ projects, onEdit, onRemove, onRequestSignature }) {
                       </span>
                       {p.subscriptionType && <span className="text-xs text-muted-foreground">{subLabels[p.subscriptionType]}</span>}
                     </div>
-                    {pipeline && <PipelineStepper status={p.status} pipeline={pipeline} />}
+                    <div className="overflow-x-auto max-w-[420px]"><PipelineStepper status={p.status} pipeline={pipeline} /></div>
                   </td>
                   <td className="p-4">
                     <p className="font-medium">{p.budget ? `${p.budget.toLocaleString("fr-FR")} €` : "—"}</p>
@@ -156,6 +137,9 @@ function ProjectTable({ projects, onEdit, onRemove, onRequestSignature }) {
                           <CheckCircle className="w-4 h-4" /> Signé
                         </span>
                       )}
+                      <Link to={`/projects/${p.id}`} title="Ouvrir le dossier (rendez-vous, besoins, partenaires)">
+                        <Button variant="ghost" size="sm" className="text-xs gap-1"><FolderOpen className="w-3.5 h-3.5" />Dossier</Button>
+                      </Link>
                       <Button variant="ghost" size="icon" onClick={() => onEdit(p)}><Edit className="w-4 h-4" /></Button>
                       <Button variant="ghost" size="icon" onClick={() => onRemove(p.id)}><Trash2 className="w-4 h-4 text-destructive" /></Button>
                     </div>
@@ -171,7 +155,7 @@ function ProjectTable({ projects, onEdit, onRemove, onRequestSignature }) {
 }
 
 const TABS = [
-  { id: "pipeline",   label: "Pipeline commercial", icon: Inbox,      desc: "Soumis → Accepté → Contact → Contrat → Paiement" },
+  { id: "pipeline",   label: "Demandes et dossiers", icon: Inbox,     desc: "De la demande au paiement" },
   { id: "reporting",  label: "Reporting",           icon: BarChart3,  desc: "Projets en cours de reporting ou terminés" },
   { id: "autres",     label: "Autres",              icon: FileText,   desc: "Brouillons, en attente, en cours, annulés" },
 ];
@@ -179,6 +163,7 @@ const TABS = [
 export default function AdminProjects() {
   const [projects, setProjects]   = useState([]);
   const [users, setUsers]         = useState([]);
+  const [partners, setPartners]   = useState([]);
   const [loading, setLoading]     = useState(true);
   const [search, setSearch]       = useState("");
   const [activeTab, setActiveTab] = useState("pipeline");
@@ -191,9 +176,10 @@ export default function AdminProjects() {
   useEffect(() => {
     async function load() {
       try {
-        const [p, u] = await Promise.all([projectsApi.list(), usersApi.list()]);
+        const [p, u, pa] = await Promise.all([projectsApi.list(), usersApi.list(), partnersApi.list({ specialty: "btp" }).catch(() => [])]);
         setProjects(p);
         setUsers(u);
+        setPartners(pa);
       } finally {
         setLoading(false);
       }
@@ -223,12 +209,8 @@ export default function AdminProjects() {
         progress:   parseInt(form.progress) || 0,
       };
       if (editId) {
-        const old = projects.find(p => p.id === editId);
         await projectsApi.update(editId, data);
         setProjects(prev => prev.map(p => p.id === editId ? { ...p, ...data } : p));
-        if (old?.status !== data.status && data.clientId) {
-          await sendNotification({ userId: data.clientId, type: "status_change", title: "Statut de projet mis à jour", message: notifMessages.status_change(data.status), projectId: editId, projectTitle: data.title });
-        }
       } else {
         const created = await projectsApi.create(data);
         setProjects(prev => [created, ...prev]);
@@ -250,7 +232,6 @@ export default function AdminProjects() {
   const requestSignature = async (project) => {
     await projectsApi.update(project.id, { signatureStatus: "en_attente" });
     setProjects(prev => prev.map(p => p.id === project.id ? { ...p, signatureStatus: "en_attente" } : p));
-    await sendNotification({ userId: project.clientId, type: "signature_request", title: "Signature de contrat requise", message: `Votre contrat pour le projet « ${project.title} » est prêt à signer.`, projectId: project.id, projectTitle: project.title });
   };
 
   const searchFilter = (p) => !search
@@ -310,17 +291,18 @@ export default function AdminProjects() {
       {/* Contenu de l'onglet actif */}
       {activeTab === "pipeline" && (
         <div className="space-y-4">
-          {/* Pipeline legend */}
+          {/* Parcours construction */}
           <div className="bg-card rounded-xl border border-border/50 p-4">
-            <p className="text-xs text-muted-foreground font-semibold mb-2 uppercase tracking-wide">Étapes du pipeline commercial</p>
+            <p className="text-xs text-muted-foreground font-semibold mb-2 uppercase tracking-wide">Parcours construction</p>
             <div className="flex items-center gap-0 flex-wrap gap-y-1">
-              {PIPELINE_COMMERCIAL.map((step, idx) => (
-                <div key={step.value} className="flex items-center">
+              {pipelineFor("construction").map((step, idx, arr) => (
+                <div key={step.status} className="flex items-center">
                   <span className="text-xs bg-muted px-2 py-0.5 rounded text-muted-foreground">{step.label}</span>
-                  {idx < PIPELINE_COMMERCIAL.length - 1 && <ChevronRight className="w-3 h-3 text-muted-foreground/40" />}
+                  {idx < arr.length - 1 && <ChevronRight className="w-3 h-3 text-muted-foreground/40" />}
                 </div>
               ))}
             </div>
+            <p className="text-xs text-muted-foreground mt-2">Planifier un rendez-vous fait passer la demande en « Prise de contact ». Le choix du partenaire fait passer en « Plans et devis », et la validation des trois documents en « Contrat ».</p>
           </div>
           <ProjectTable projects={pipelineProjects} onEdit={openEdit} onRemove={remove} onRequestSignature={requestSignature} />
         </div>
@@ -369,27 +351,40 @@ export default function AdminProjects() {
             <DialogTitle className="font-heading">{editId ? "Modifier le projet" : "Nouveau projet"}</DialogTitle>
           </DialogHeader>
 
-          {editId && (() => {
-            const pipeline = COMMERCIAL_VALUES.includes(form.status) ? PIPELINE_COMMERCIAL
-              : REPORTING_VALUES.includes(form.status) ? PIPELINE_REPORTING : null;
-            return pipeline ? (
-              <div className="bg-muted/30 rounded-lg p-3 overflow-x-auto">
-                <p className="text-xs text-muted-foreground mb-1.5">Avancement du dossier</p>
-                <PipelineStepper status={form.status} pipeline={pipeline} />
-              </div>
-            ) : null;
-          })()}
+          {editId && (
+            <div className="bg-muted/30 rounded-lg p-3 overflow-x-auto">
+              <p className="text-xs text-muted-foreground mb-1.5">Avancement du dossier</p>
+              <PipelineStepper status={form.status} pipeline={stepsFor(form.type)} />
+            </div>
+          )}
 
           <div className="space-y-4">
             <div><Label>Titre</Label><Input value={form.title} onChange={e => setForm(p => ({ ...p, title: e.target.value }))} /></div>
             <div><Label>Description</Label><Textarea value={form.description} onChange={e => setForm(p => ({ ...p, description: e.target.value }))} rows={3} /></div>
 
-            {form.subscriptionType && (
-              <div className="bg-muted/30 rounded-lg p-3 text-sm">
-                <span className="text-muted-foreground">Abonnement :</span> <span className="font-medium">{subLabels[form.subscriptionType]}</span>
-                {form.paymentMethod && <> · <span className="font-medium">{form.paymentMethod === "carte" ? "Carte bancaire" : "Mobile Money"}</span></>}
+            <div className="grid grid-cols-2 gap-4">
+              <div><Label>Formule</Label>
+                <Select value={form.subscriptionType || "none"} onValueChange={v => setForm(p => ({ ...p, subscriptionType: v === "none" ? null : v }))}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="none">À définir</SelectItem>
+                    <SelectItem value="forfait">Forfait</SelectItem>
+                    <SelectItem value="mensuel_engagement">Mensuel avec engagement</SelectItem>
+                    <SelectItem value="mensuel_sans_engagement">Mensuel sans engagement</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
-            )}
+              <div><Label>Paiement</Label>
+                <Select value={form.paymentMethod || "none"} onValueChange={v => setForm(p => ({ ...p, paymentMethod: v === "none" ? null : v }))}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="none">À définir</SelectItem>
+                    <SelectItem value="carte">Carte bancaire</SelectItem>
+                    <SelectItem value="mobile_money">Mobile Money</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div><Label>Type</Label>
@@ -397,6 +392,7 @@ export default function AdminProjects() {
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="construction">Construction</SelectItem>
+                    <SelectItem value="achat_immobilier">Achat immobilier</SelectItem>
                     <SelectItem value="terrain">Terrain</SelectItem>
                     <SelectItem value="commerce">Commerce</SelectItem>
                     <SelectItem value="representation">Représentation</SelectItem>
@@ -409,15 +405,12 @@ export default function AdminProjects() {
                 <Select value={form.status} onValueChange={v => setForm(p => ({ ...p, status: v }))}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="soumis">📥 Soumis</SelectItem>
-                    <SelectItem value="accepte">✅ Accepté</SelectItem>
-                    <SelectItem value="prise_de_contact">📞 Prise de contact</SelectItem>
-                    <SelectItem value="contrat">📄 Contrat</SelectItem>
-                    <SelectItem value="paiement">💳 Paiement</SelectItem>
-                    <SelectItem value="reporting">📊 Reporting</SelectItem>
-                    <SelectItem value="termine">🏁 Terminé</SelectItem>
-                    <SelectItem value="annule">❌ Annulé</SelectItem>
-                    <SelectItem value="brouillon">📝 Brouillon</SelectItem>
+                    {ADMIN_STATUS_GROUPS.map(g => (
+                      <SelectGroup key={g.label}>
+                        <SelectLabel className="text-[11px] uppercase tracking-wide text-muted-foreground">{g.label}</SelectLabel>
+                        {g.items.map(v => <SelectItem key={v} value={v}>{STATUS_LABELS[v]}</SelectItem>)}
+                      </SelectGroup>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
@@ -437,6 +430,19 @@ export default function AdminProjects() {
                 </Select>
               </div>
             </div>
+
+            {form.type === "construction" && editId && (
+              <div><Label>Entreprise partenaire</Label>
+                <Select value={form.partnerId || "none"} onValueChange={v => setForm(p => ({ ...p, partnerId: v === "none" ? null : v }))}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="none">Aucune (le client choisira)</SelectItem>
+                    {partners.map(pa => <SelectItem key={pa.id} value={pa.id}>{pa.name}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+                <p className="text-xs text-muted-foreground mt-1">À changer seulement si la négociation avec l'entreprise actuelle échoue. Les plans et devis déjà échangés restent dans l'historique.</p>
+              </div>
+            )}
 
             <div className="grid grid-cols-2 gap-4">
               <div><Label>Pays</Label><Input value={form.country} onChange={e => setForm(p => ({ ...p, country: e.target.value }))} /></div>

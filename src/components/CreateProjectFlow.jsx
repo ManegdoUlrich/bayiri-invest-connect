@@ -50,7 +50,7 @@ const LONG_TERME_TYPES = [
   { v: "autre",            label: "Autre prestation de long terme", icon: HelpCircle },
 ];
 
-const STEPS = ["Type de projet", "Abonnement", "Détails", "Récapitulatif"];
+const STEPS = ["Type de projet", "Détails", "Récapitulatif"];
 
 export default function CreateProjectFlow({ open, onClose, onCreated }) {
   const { user } = useAuth();
@@ -77,8 +77,7 @@ export default function CreateProjectFlow({ open, onClose, onCreated }) {
 
   const canNext = () => {
     if (step === 0) return form.project_duration && form.type;
-    if (step === 1) return form.subscription_type && form.payment_method;
-    if (step === 2) return form.title.trim().length > 2;
+    if (step === 1) return form.title.trim().length > 2;
     return true;
   };
 
@@ -92,12 +91,9 @@ export default function CreateProjectFlow({ open, onClose, onCreated }) {
         description: form.description,
         type: form.type,
         projectDuration: form.project_duration,
-        subscriptionType: form.subscription_type,
-        paymentMethod: form.payment_method,
         city: form.city,
         country: form.country,
         budget: budgetEur ? Math.round(budgetEur) : undefined,
-        status: "soumis",
       });
       setDone(true);
       if (onCreated) onCreated();
@@ -127,29 +123,27 @@ export default function CreateProjectFlow({ open, onClose, onCreated }) {
               <CheckCircle className="w-8 h-8 text-green-600" />
             </div>
             <div>
-              <h2 className="text-2xl font-heading font-bold">Dossier soumis !</h2>
+              <h2 className="text-2xl font-heading font-bold">Demande envoyée</h2>
               <p className="text-muted-foreground text-sm mt-1">Votre demande a bien été enregistrée.</p>
             </div>
-            <div className="bg-muted/40 rounded-xl p-4 text-left space-y-3 text-sm">
-              <div className="flex items-start gap-3">
-                <span className="text-lg">📋</span>
-                <p><span className="font-medium text-foreground">Traitement du dossier</span><br /><span className="text-muted-foreground">Notre équipe va étudier votre projet et préparer une proposition de suivi adaptée.</span></p>
-              </div>
-              <div className="flex items-start gap-3">
-                <span className="text-lg">🔔</span>
-                <p><span className="font-medium text-foreground">Notification sous 48h</span><br /><span className="text-muted-foreground">Vous recevrez une notification dès que votre dossier aura été pris en charge.</span></p>
-              </div>
-              <div className="flex items-start gap-3">
-                <span className="text-lg">📱</span>
-                <p><span className="font-medium text-foreground">Suivi en temps réel</span><br /><span className="text-muted-foreground">Une fois validé, vous pourrez suivre l'avancement de votre projet depuis votre tableau de bord.</span></p>
-              </div>
-            </div>
+            <ol className="bg-[#F7F6F2] rounded-xl p-4 text-left space-y-3 text-sm">
+              {[
+                ["Prise de contact", "Sous 48 h, l'équipe Bayiri vous propose un rendez-vous. Vous serez notifié."],
+                ["Dossier de besoins", "Après l'échange, nous formalisons votre projet dans un dossier que vous pourrez consulter."],
+                ["Suite du projet", "Selon votre projet : choix d'une entreprise partenaire, plans et devis, puis contrat."],
+              ].map(([t, d], i) => (
+                <li key={t} className="flex gap-3">
+                  <span className="w-6 h-6 rounded-full bg-white border border-[#EAEAE6] text-xs font-semibold flex items-center justify-center shrink-0">{i + 1}</span>
+                  <p><span className="font-medium text-foreground">{t}</span><br /><span className="text-muted-foreground">{d}</span></p>
+                </li>
+              ))}
+            </ol>
             <Button onClick={handleClose} className="w-full mt-2">Retour au tableau de bord</Button>
           </div>
         ) : (
           <>
             <DialogHeader>
-              <DialogTitle className="font-heading">Nouveau projet</DialogTitle>
+              <DialogTitle className="font-heading">Nouvelle demande</DialogTitle>
               <div className="flex items-center gap-2 pt-3">
                 {STEPS.map((s, i) => (
                   <div key={s} className="flex-1 flex flex-col items-center gap-1">
@@ -211,114 +205,8 @@ export default function CreateProjectFlow({ open, onClose, onCreated }) {
                 </div>
               )}
 
-              {/* Step 1: Subscription */}
-              {step === 1 && (
-                <div className="space-y-5">
-                  <div>
-                    <Label className="mb-3 block text-base font-semibold">Choisissez votre formule</Label>
-                    <div className="space-y-3">
-                      {[
-                        {
-                          v: "mensuel_engagement",
-                          label: "Mensuel avec engagement",
-                          badge: "Économique",
-                          badgeColor: "bg-green-100 text-green-700",
-                          desc: "Engagement minimum 3 mois. Tarif préférentiel. Paiement par carte bancaire uniquement.",
-                          methods: ["carte"],
-                          icon: CreditCard,
-                          forDuration: ["long_terme"],
-                        },
-                        {
-                          v: "mensuel_sans_engagement",
-                          label: "Mensuel sans engagement",
-                          badge: "Flexible",
-                          badgeColor: "bg-blue-100 text-blue-700",
-                          desc: "Sans engagement de durée. Résiliable à tout moment. Carte bancaire ou Mobile Money.",
-                          methods: ["carte", "mobile_money"],
-                          icon: CreditCard,
-                          forDuration: ["long_terme"],
-                        },
-                        {
-                          v: "forfait",
-                          label: "Prestation forfaitaire",
-                          badge: "Ponctuel",
-                          badgeColor: "bg-orange-100 text-orange-700",
-                          desc: "Tarif fixe pour une mission précise. Idéal pour les projets ponctuels.",
-                          methods: ["carte", "mobile_money"],
-                          icon: Zap,
-                          forDuration: ["ponctuel", "long_terme"],
-                        },
-                      ]
-                        .filter(s => s.forDuration.includes(form.project_duration))
-                        .map(sub => {
-                          const Icon = sub.icon;
-                          const isSelected = form.subscription_type === sub.v;
-                          return (
-                            <button
-                              key={sub.v}
-                              onClick={() => {
-                                update("subscription_type", sub.v);
-                                if (sub.methods.length === 1) update("payment_method", sub.methods[0]);
-                                else update("payment_method", "");
-                              }}
-                              className={`w-full text-left p-5 rounded-xl border-2 transition-all ${isSelected ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}
-                            >
-                              <div className="flex items-center justify-between mb-1">
-                                <div className="flex items-center gap-2">
-                                  <Icon className="w-5 h-5 text-primary" />
-                                  <span className="font-semibold">{sub.label}</span>
-                                </div>
-                                <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${sub.badgeColor}`}>{sub.badge}</span>
-                              </div>
-                              <p className="text-sm text-muted-foreground">{sub.desc}</p>
-                            </button>
-                          );
-                        })}
-                    </div>
-                  </div>
-
-                  {form.subscription_type && (
-                    <div>
-                      <Label className="mb-3 block text-base font-semibold">Mode de paiement</Label>
-                      {form.subscription_type === "mensuel_engagement" ? (
-                        <div className="flex items-center gap-3 p-4 rounded-xl border border-border bg-muted/30">
-                          <CreditCard className="w-5 h-5 text-muted-foreground" />
-                          <span className="text-sm font-medium">Carte bancaire (prélèvement automatique)</span>
-                          <Badge variant="outline" className="ml-auto">Sélectionné</Badge>
-                        </div>
-                      ) : (
-                        <div className="grid grid-cols-2 gap-3">
-                          {[
-                            { v: "carte",        label: "Carte bancaire", sub: "Prélèvement automatique",      icon: CreditCard },
-                            { v: "mobile_money", label: "Mobile Money",   sub: "Virement à valider manuellement", icon: Smartphone },
-                          ].map(m => {
-                            const Icon = m.icon;
-                            return (
-                              <button
-                                key={m.v}
-                                onClick={() => update("payment_method", m.v)}
-                                className={`p-4 rounded-xl border-2 text-left transition-all ${form.payment_method === m.v ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}
-                              >
-                                <Icon className="w-5 h-5 mb-2 text-primary" />
-                                <p className="font-semibold text-sm">{m.label}</p>
-                                <p className="text-xs text-muted-foreground mt-1">{m.sub}</p>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      )}
-                      {form.payment_method === "mobile_money" && (
-                        <p className="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded-lg p-3 mt-3">
-                          ⚠️ Les paiements par Mobile Money nécessitent une validation manuelle par notre équipe avant activation.
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )}
-
               {/* Step 2: Details */}
-              {step === 2 && (
+              {step === 1 && (
                 <div className="space-y-4">
                   <div>
                     <Label>Titre du projet *</Label>
@@ -390,20 +278,18 @@ export default function CreateProjectFlow({ open, onClose, onCreated }) {
               )}
 
               {/* Step 3: Summary */}
-              {step === 3 && (
+              {step === 2 && (
                 <div className="space-y-4">
                   <div className="bg-muted/30 rounded-xl p-5 space-y-3 text-sm">
                     {[
                       { label: "Projet",       value: form.title },
                       { label: "Type",         value: projectTypes.find(p => p.v === form.type)?.label },
                       { label: "Durée",        value: form.project_duration === "ponctuel" ? "Prestation ponctuelle" : "Long terme" },
-                      { label: "Formule",      value: form.subscription_type === "mensuel_engagement" ? "Mensuel avec engagement" : form.subscription_type === "mensuel_sans_engagement" ? "Mensuel sans engagement" : "Forfait" },
-                      { label: "Paiement",     value: form.payment_method === "carte" ? "Carte bancaire" : "Mobile Money" },
                       { label: "Localisation", value: [form.city, form.country].filter(Boolean).join(", ") },
                     ].map(row => (
                       <div key={row.label} className="flex justify-between">
                         <span className="text-muted-foreground">{row.label}</span>
-                        <span className="font-medium text-right">{row.value || "—"}</span>
+                        <span className="font-medium text-right">{row.value || "Non précisé"}</span>
                       </div>
                     ))}
 
@@ -426,8 +312,8 @@ export default function CreateProjectFlow({ open, onClose, onCreated }) {
                     </div>
                   )}
 
-                  <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-blue-800">
-                    <strong>Prochaine étape :</strong> Après soumission, notre équipe vous contactera sous 48h pour valider les détails et lancer officiellement le suivi de votre projet.
+                  <div className="bg-[#F7F6F2] border border-[#EAEAE6] rounded-xl p-4 text-sm text-[#3A3A36]">
+                    <strong>Prochaine étape :</strong> notre équipe vous contacte sous 48 h pour fixer un premier rendez-vous. La formule et le mode de paiement seront définis ensemble, au moment du contrat.
                   </div>
 
                   {error && (
@@ -448,7 +334,7 @@ export default function CreateProjectFlow({ open, onClose, onCreated }) {
                 </Button>
               ) : (
                 <Button onClick={submit} disabled={saving}>
-                  {saving ? "Envoi en cours..." : "Soumettre le projet"}
+                  {saving ? "Envoi en cours..." : "Envoyer ma demande"}
                 </Button>
               )}
             </div>

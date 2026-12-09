@@ -3,9 +3,8 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import { projectsApi } from "@/api/projects";
 import { reportsApi } from "@/api/reports";
 import { paymentsApi } from "@/api/payments";
-import { partnersApi } from "@/api/partners";
 import { useAuth } from "@/lib/AuthContext";
-import { ArrowLeft, MapPin, Calendar, CreditCard, Image, MessageCircle, FileText, PenLine, CheckCircle, Shield, Globe, Hash, User, Camera, Mic, CheckSquare, Building2, Scale, Home, HelpCircle, ChevronRight } from "lucide-react";
+import { ArrowLeft, MapPin, Calendar, CreditCard, Image, MessageCircle, FileText, PenLine, CheckCircle, Shield, Globe, Hash, User, Camera, Mic, CheckSquare, Building2, Scale, Home, HelpCircle, ChevronRight, FolderOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -16,51 +15,11 @@ import ChatBox from "../components/ChatBox";
 import ContractSignModal from "../components/ContractSignModal";
 import ContractTab from "../components/ContractTab";
 import NegotiationPanel from "../components/NegotiationPanel";
+import JourneyPanel from "../components/JourneyPanel";
+import { STATUS_LABELS, pipelineFor, normalizeStatus } from "@/lib/projectStatus";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
-const statusLabels = {
-  brouillon: "Brouillon", soumis: "Soumis", accepte: "Accepté",
-  prise_de_contact: "En contact", en_discussion: "Discussion",
-  contrat: "Contrat", paiement: "Paiement", reporting: "Suivi terrain",
-  en_attente: "En attente", en_cours: "En cours", pause: "En pause",
-  termine: "Terminé", annule: "Annulé",
-  recherche_bien: "Recherche", selection_bien: "Sélection", procuration: "Procuration", notaire: "Notaire",
-  choix_partenaire: "Choix partenaire", reunion_cadrage: "Cadrage",
-};
-
-const PIPELINES = {
-  achat_immobilier: [
-    { status: "soumis",           label: "Dossier soumis",         desc: "Votre demande a été envoyée à l'équipe." },
-    { status: "accepte",          label: "Dossier accepté",         desc: "L'équipe a validé votre projet." },
-    { status: "prise_de_contact", label: "Premier contact",         desc: "Un agent prend contact avec vous." },
-    { status: "en_discussion",    label: "Discussion",              desc: "Échanges sur votre projet et vos critères." },
-    { status: "recherche_bien",   label: "Recherche de bien",       desc: "L'agent recherche des biens correspondants." },
-    { status: "selection_bien",   label: "Sélection du bien",       desc: "Un bien a été identifié et présenté." },
-    { status: "procuration",      label: "Procuration",             desc: "Établissement de la procuration pour acte." },
-    { status: "notaire",          label: "Chez le notaire",         desc: "Signature de l'acte authentique." },
-    { status: "termine",          label: "Terminé",                 desc: "Votre bien vous appartient." },
-  ],
-  construction: [
-    { status: "soumis",           label: "Dossier soumis",          desc: "Votre demande a été envoyée à l'équipe." },
-    { status: "accepte",          label: "Dossier accepté",         desc: "L'équipe a validé votre projet." },
-    { status: "choix_partenaire", label: "Choix du partenaire",     desc: "Sélectionnez l'expert BTP pour votre projet." },
-    { status: "reunion_cadrage",  label: "Réunion de cadrage",      desc: "Réunion avec le partenaire pour définir le projet." },
-    { status: "contrat",          label: "Contrat",                 desc: "Signature du contrat de prestation." },
-    { status: "paiement",         label: "Paiement",                desc: "Mise en place du plan de financement." },
-    { status: "reporting",        label: "Suivi chantier",          desc: "Rapports hebdomadaires et photos terrain." },
-    { status: "termine",          label: "Terminé",                 desc: "Votre projet est livré." },
-  ],
-  default: [
-    { status: "soumis",           label: "Dossier soumis",          desc: "Votre demande a été envoyée à l'équipe." },
-    { status: "accepte",          label: "Dossier accepté",         desc: "L'équipe a validé votre projet." },
-    { status: "prise_de_contact", label: "Premier contact",         desc: "Un agent prend contact avec vous." },
-    { status: "en_discussion",    label: "Discussion",              desc: "Échanges sur les modalités." },
-    { status: "contrat",          label: "Contrat",                 desc: "Signature du contrat." },
-    { status: "paiement",         label: "Paiement",                desc: "Mise en place du financement." },
-    { status: "reporting",        label: "Suivi",                   desc: "Suivi actif du projet." },
-    { status: "termine",          label: "Terminé",                 desc: "Projet livré." },
-  ],
-};
+const statusLabels = STATUS_LABELS;
 
 const PARTNER_SPECIALTY_LABEL = {
   btp:        { label: "Bureau BTP",       Icon: Building2 },
@@ -77,31 +36,32 @@ export default function ProjectDetail() {
   const [project, setProject] = useState(null);
   const [reports, setReports] = useState([]);
   const [payments, setPayments] = useState([]);
-  const [partners, setPartners] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [selectingPartner, setSelectingPartner] = useState(false);
   const [showContract, setShowContract] = useState(false);
   const [reportDetail, setReportDetail] = useState(null);
 
+  const [tab, setTab] = useState("timeline");
+
+  const reloadProject = async () => setProject(await projectsApi.get(id));
+
   useEffect(() => {
     async function load() {
-      const proj = await projectsApi.get(id);
-      setProject(proj);
-      if (proj) {
-        const fetches = [
-          reportsApi.list({ projectId: proj.id }),
-          paymentsApi.list(),
-        ];
-        if (proj.status === "choix_partenaire") {
-          const specialty = proj.type === "construction" ? "btp" : undefined;
-          fetches.push(partnersApi.list(specialty ? { specialty } : {}));
-        }
-        const results = await Promise.all(fetches);
-        setReports(results[0]);
-        setPayments(results[1]);
-        if (results[2]) setPartners(results[2]);
+      try {
+        const proj = await projectsApi.get(id);
+        setProject(proj);
+        // Étapes de démarrage : on ouvre directement le dossier (rendez-vous, besoins, partenaires)
+        if (["soumis", "accepte", "prise_de_contact", "en_discussion", "dossier_besoins", "choix_partenaire"].includes(proj.status)) setTab("dossier");
+        const [r, pay] = await Promise.all([
+          reportsApi.list({ projectId: proj.id }).catch(() => []),
+          paymentsApi.list().catch(() => []),
+        ]);
+        setReports(r);
+        setPayments(pay);
+      } catch {
+        setProject(null);
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     }
     load();
   }, [id]);
@@ -139,7 +99,7 @@ export default function ProjectDetail() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
         <div className="absolute bottom-6 left-6 right-6">
           <Badge className="mb-3 bg-white/20 text-white border-white/30 backdrop-blur-sm">
-            {statusLabels[project.status]}
+            {statusLabels[project.status] || project.status}
           </Badge>
           <h1 className="text-3xl lg:text-4xl font-heading font-bold text-white">{project.title}</h1>
           <div className="flex items-center gap-4 mt-3 text-white/80 text-sm">
@@ -189,9 +149,10 @@ export default function ProjectDetail() {
         </div>
       )}
 
-      <Tabs defaultValue="timeline" className="space-y-6">
+      <Tabs value={tab} onValueChange={setTab} className="space-y-6">
         <TabsList className="bg-muted/50 p-1 rounded-xl flex-wrap h-auto">
           <TabsTrigger value="timeline" className="rounded-lg gap-2">Avancement</TabsTrigger>
+          <TabsTrigger value="dossier" className="rounded-lg gap-2"><FolderOpen className="w-4 h-4" />Dossier</TabsTrigger>
           <TabsTrigger value="photos" className="rounded-lg gap-2"><Image className="w-4 h-4" />Photos</TabsTrigger>
           <TabsTrigger value="reports" className="rounded-lg gap-2"><FileText className="w-4 h-4" />Rapports</TabsTrigger>
           <TabsTrigger value="payments" className="rounded-lg gap-2"><CreditCard className="w-4 h-4" />Paiements</TabsTrigger>
@@ -207,10 +168,10 @@ export default function ProjectDetail() {
             <div className="bg-card rounded-2xl border border-border/50 p-6">
               <h3 className="font-heading font-semibold mb-6">Avancement du projet</h3>
               {(() => {
-                const pipeline = PIPELINES[project.type] || PIPELINES.default;
+                const pipeline = pipelineFor(project.type);
                 const currentIdx = project.status === "termine"
                   ? pipeline.length
-                  : pipeline.findIndex(s => s.status === project.status);
+                  : pipeline.findIndex(s => s.status === normalizeStatus(project.status));
                 const effectiveIdx = currentIdx === -1 ? 0 : currentIdx;
                 return (
                   <div>
@@ -244,75 +205,13 @@ export default function ProjectDetail() {
                             </div>
                             <p className={`text-xs mt-0.5 ${isCurrent || isDone ? "text-muted-foreground" : "text-muted-foreground/40"}`}>{step.desc}</p>
 
-                            {isCurrent && step.status === "choix_partenaire" && (
-                              <div className="mt-4 space-y-3">
-                                <p className="text-sm font-medium">Choisissez votre partenaire :</p>
-                                {partners.length === 0 ? (
-                                  <p className="text-sm text-muted-foreground">Aucun partenaire disponible pour le moment.</p>
-                                ) : (
-                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    {partners.map(partner => {
-                                      const spec = PARTNER_SPECIALTY_LABEL[partner.specialty] || PARTNER_SPECIALTY_LABEL.autre;
-                                      const SpecIcon = spec.Icon;
-                                      return (
-                                        <div key={partner.id} className="bg-background rounded-xl border border-border/60 p-4 flex gap-3 hover:border-primary/50 transition-colors group">
-                                          <div
-                                            className="shrink-0 cursor-pointer"
-                                            onClick={() => navigate(`/partners/${partner.id}`)}
-                                          >
-                                            {partner.photoUrl ? (
-                                              <img src={partner.photoUrl} alt={partner.name} className="w-12 h-12 rounded-xl object-cover" />
-                                            ) : (
-                                              <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center">
-                                                <SpecIcon className="w-6 h-6 text-muted-foreground" />
-                                              </div>
-                                            )}
-                                          </div>
-                                          <div className="flex-1 min-w-0">
-                                            <button
-                                              className="font-semibold text-sm truncate block hover:text-primary transition-colors text-left w-full"
-                                              onClick={() => navigate(`/partners/${partner.id}`)}
-                                            >
-                                              {partner.name}
-                                            </button>
-                                            <p className="text-xs text-muted-foreground">{spec.label}</p>
-                                            {partner.city && <p className="text-xs text-muted-foreground">{partner.city}</p>}
-                                            {partner.description && <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{partner.description}</p>}
-                                            <div className="flex gap-2 mt-3">
-                                              <Button
-                                                size="sm"
-                                                variant="outline"
-                                                className="text-xs"
-                                                onClick={() => navigate(`/partners/${partner.id}`)}
-                                              >
-                                                Voir le profil
-                                              </Button>
-                                              <Button
-                                                size="sm"
-                                                className="flex-1"
-                                                disabled={selectingPartner}
-                                                onClick={async () => {
-                                                  setSelectingPartner(true);
-                                                  try {
-                                                    const updated = await partnersApi.selectForProject(project.id, partner.id);
-                                                    setProject(updated);
-                                                  } catch (e) {
-                                                    alert(e.message || "Erreur lors de la sélection");
-                                                  } finally {
-                                                    setSelectingPartner(false);
-                                                  }
-                                                }}
-                                              >
-                                                {selectingPartner ? "Sélection..." : "Choisir"}
-                                              </Button>
-                                            </div>
-                                          </div>
-                                        </div>
-                                      );
-                                    })}
-                                  </div>
-                                )}
-                              </div>
+                            {isCurrent && ["prise_de_contact", "dossier_besoins", "choix_partenaire"].includes(step.status) && (
+                              <Button size="sm" variant="outline" className="mt-3" onClick={() => setTab("dossier")}>
+                                {step.status === "choix_partenaire" ? "Voir les entreprises proposées" : "Ouvrir le dossier"}
+                              </Button>
+                            )}
+                            {isCurrent && step.status === "negociation" && project.partnerId && user?.role !== "agent" && (
+                              <Button size="sm" variant="outline" className="mt-3" onClick={() => setTab("construction")}>Voir les plans et devis</Button>
                             )}
                           </div>
                         </div>
@@ -377,6 +276,10 @@ export default function ProjectDetail() {
               <ProjectTimeline milestones={project.milestones} />
             )}
           </div>
+        </TabsContent>
+
+        <TabsContent value="dossier">
+          <JourneyPanel project={project} user={user} reload={reloadProject} />
         </TabsContent>
 
         <TabsContent value="photos">

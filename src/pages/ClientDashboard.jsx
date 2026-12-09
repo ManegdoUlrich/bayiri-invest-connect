@@ -4,6 +4,7 @@ import { paymentsApi } from "@/api/payments";
 import { useAuth } from "@/lib/AuthContext";
 import { useLang } from "@/lib/LangContext";
 import CreateProjectFlow from "../components/CreateProjectFlow";
+import { ACTIVE_STATUSES, statusLabel } from "@/lib/projectStatus";
 import { translations } from "@/lib/i18n";
 import { FolderOpen, CreditCard, AlertCircle, MapPin, Plus, ArrowRight, TrendingUp } from "lucide-react";
 import StatCard from "../components/StatCard";
@@ -27,13 +28,14 @@ const PIPELINE_LABEL = {
   procuration:       { text: "Procuration en cours",      color: "text-amber-700 bg-amber-500/10"    },
   notaire:           { text: "Chez le notaire",           color: "text-indigo-700 bg-indigo-500/10"  },
   // Construction
+  dossier_besoins:   { text: "Dossier de besoins",        color: "text-sky-600 bg-sky-500/10"        },
   choix_partenaire:  { text: "Choix du partenaire",       color: "text-teal-600 bg-teal-500/10"      },
-  reunion_cadrage:   { text: "Réunion de cadrage",        color: "text-green-600 bg-green-500/10"    },
+  negociation:       { text: "Plans et devis",            color: "text-fuchsia-600 bg-fuchsia-500/10"},
+  reunion_cadrage:   { text: "Plans et devis",            color: "text-fuchsia-600 bg-fuchsia-500/10"},
 };
 
 function PipelineStatusBadge({ status }) {
-  const cfg = PIPELINE_LABEL[status];
-  if (!cfg) return null;
+  const cfg = PIPELINE_LABEL[status] || { text: statusLabel(status), color: "text-[#3A3A36] bg-[#F0EFEB]" };
   return (
     <span className={`inline-flex text-xs font-semibold px-2.5 py-1 rounded-full ${cfg.color}`}>
       {cfg.text}
@@ -42,7 +44,7 @@ function PipelineStatusBadge({ status }) {
 }
 
 function ProjectPipelineCard({ project }) {
-  const isActive = ["soumis","accepte","prise_de_contact","en_discussion","contrat","paiement","reporting","recherche_bien","selection_bien","procuration","notaire","choix_partenaire","reunion_cadrage"].includes(project.status);
+  const isActive = ACTIVE_STATUSES.includes(project.status);
   return (
     <div className={`bg-card rounded-2xl border p-5 space-y-3 transition-shadow hover:shadow-md ${isActive ? "border-primary/20" : "border-border/50"}`}>
       <div className="flex items-start justify-between gap-2">
@@ -75,12 +77,12 @@ export default function ClientDashboard() {
   const [payments, setPayments]     = useState([]);
   const [loading,  setLoading]      = useState(true);
 
-  useEffect(() => {
-    Promise.all([projectsApi.list(), paymentsApi.list()])
-      .then(([projs, pays]) => { setProjects(projs); setPayments(pays); })
-      .catch(err => console.error(err))
-      .finally(() => setLoading(false));
-  }, []);
+  const load = () => Promise.all([projectsApi.list(), paymentsApi.list()])
+    .then(([projs, pays]) => { setProjects(projs); setPayments(pays); })
+    .catch(err => console.error(err))
+    .finally(() => setLoading(false));
+
+  useEffect(() => { load(); }, []);
 
   if (loading) return (
     <div className="flex items-center justify-center h-64">
@@ -88,7 +90,7 @@ export default function ClientDashboard() {
     </div>
   );
 
-  const activeProjects  = projects.filter(p => ["soumis","accepte","prise_de_contact","en_discussion","contrat","paiement","reporting","recherche_bien","selection_bien","procuration","notaire","choix_partenaire","reunion_cadrage"].includes(p.status));
+  const activeProjects  = projects.filter(p => ACTIVE_STATUSES.includes(p.status));
   const completedCount  = projects.filter(p => p.status === "termine").length;
   const totalPaid       = payments.filter(p => p.status === "a_jour").reduce((s, p) => s + (p.amount || 0), 0);
   const pendingPayments = payments.filter(p => p.status === "en_attente_validation" || p.status === "en_retard");
@@ -203,7 +205,7 @@ export default function ClientDashboard() {
       <CreateProjectFlow
         open={showCreate}
         onClose={() => setShowCreate(false)}
-        onCreated={() => { setShowCreate(false); }}
+        onCreated={load}
       />
     </div>
   );
