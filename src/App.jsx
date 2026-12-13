@@ -31,6 +31,7 @@ import AgentTasks from './pages/agent/AgentTasks'
 import AgentPhotos from './pages/agent/AgentPhotos'
 import Onboarding from './pages/Onboarding'
 import Landing from './pages/Landing'
+import { ForgotPassword, ResetPassword } from './pages/PasswordReset'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import CGU from './pages/CGU'
@@ -68,6 +69,8 @@ const AuthenticatedApp = () => {
       <Route path="/"       element={<Landing />} />
       <Route path="/login"    element={<Login />} />
       <Route path="/register"         element={<Register />} />
+      <Route path="/forgot-password"  element={<ForgotPassword />} />
+      <Route path="/reset-password"   element={<ResetPassword />} />
       <Route path="/cgu"              element={<CGU />} />
       <Route path="/mentions-legales" element={<MentionsLegales />} />
       <Route path="/nos-valeurs"      element={<NosValeurs />} />

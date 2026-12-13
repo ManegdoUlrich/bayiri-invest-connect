@@ -107,9 +107,14 @@ export default function Login() {
 
             {/* Mot de passe */}
             <div>
-              <label style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#3A3A36', marginBottom: 7, letterSpacing: '0.01em' }}>
-                Mot de passe
-              </label>
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 7 }}>
+                <label style={{ fontSize: 13, fontWeight: 600, color: '#3A3A36', letterSpacing: '0.01em' }}>
+                  Mot de passe
+                </label>
+                <Link to="/forgot-password" style={{ fontSize: 13, color: '#5A5A54', textDecoration: 'underline', textUnderlineOffset: 3 }}>
+                  Mot de passe oublié ?
+                </Link>
+              </div>
               <div style={{ position: 'relative' }}>
                 <input
                   type={showPwd ? 'text' : 'password'}

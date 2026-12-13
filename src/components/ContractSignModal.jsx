@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { buildContract } from "@/lib/contractTemplate";
 import { projectsApi } from "@/api/projects";
 import { useAuth } from "@/lib/AuthContext";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -8,46 +9,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import SignaturePad from "./SignaturePad";
 import { Shield, CheckCircle, PenLine, Globe, Calendar, User, Hash } from "lucide-react";
 
-const defaultContract = (project) => `CONTRAT DE PRESTATION DE SERVICES
-Bayiri Invest – Service d'Accompagnement Investissement Afrique
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-ENTRE LES PARTIES :
-• Bayiri Invest, société de conseil et accompagnement d'investissement
-• Le Client, désigné ci-dessous comme "Mandant"
-
-OBJET DU CONTRAT :
-Le présent contrat porte sur l'accompagnement et le suivi du projet intitulé :
-« ${project?.title || ""} »
-situé à ${project?.city || ""}${project?.country ? ", " + project.country : ""}.
-
-Type de projet : ${project?.type || ""}
-Budget prévu : ${project?.budget?.toLocaleString("fr-FR") || "À définir"} €
-${project?.subscriptionType ? `Formule choisie : ${project.subscriptionType === "mensuel_engagement" ? "Mensuel avec engagement" : project.subscriptionType === "mensuel_sans_engagement" ? "Mensuel sans engagement" : "Forfait"}` : ""}
-
-PRESTATIONS INCLUSES :
-1. Identification et vérification des prestataires locaux
-2. Suivi hebdomadaire du chantier ou projet avec rapport photo géolocalisé
-3. Représentation du client auprès des administrations locales
-4. Gestion et supervision des paiements aux intervenants locaux
-5. Reporting régulier et accès à la plateforme de suivi en temps réel
-
-ENGAGEMENTS DU MANDATAIRE (Bayiri Invest) :
-• Diligence et transparence dans la gestion du projet
-• Communication régulière et réactive avec le mandant
-• Respect des délais contractuels convenus
-• Confidentialité des informations du client
-
-ENGAGEMENTS DU MANDANT (Client) :
-• Règlement des honoraires selon l'échéancier convenu
-• Fourniture des documents nécessaires en temps voulu
-• Coopération dans les décisions importantes du projet
-
-DURÉE :
-Du ${project?.startDate || "date de début"} au ${project?.endDate || "date de fin prévue"}
-
-DISPOSITIONS LÉGALES :
-La signature électronique du présent contrat a valeur juridique contraignante conformément au Règlement eIDAS (UE) n°910/2014 et à la législation applicable. La date, l'heure et l'adresse IP du signataire sont enregistrées et conservées comme preuve d'engagement.`.trim();
+const defaultContract = (project) => buildContract(project);
 
 export default function ContractSignModal({ project, open, onClose, onSigned }) {
   const [step, setStep] = useState("read"); // read | sign | done

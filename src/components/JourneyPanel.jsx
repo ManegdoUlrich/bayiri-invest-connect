@@ -112,6 +112,12 @@ function Meetings({ project, canManage, reload }) {
 }
 
 /* ---------- Dossier de besoins ---------- */
+const BRIEF_TEMPLATE = `Terrain : surface, localisation, situation foncière (titre foncier, attestation…)
+Programme : type de bâtiment, niveaux, nombre de pièces, finitions souhaitées
+Budget : enveloppe totale et rythme de financement
+Délais : date de démarrage et de livraison souhaitées
+Contraintes : accès au terrain, disponibilité du client, exigences particulières
+Points à faire préciser par l'entreprise : `;
 function NeedsBrief({ project, canManage, reload }) {
   const { toast } = useToast();
   const [editing, setEditing] = useState(false);
@@ -131,10 +137,13 @@ function NeedsBrief({ project, canManage, reload }) {
 
   return (
     <Section icon={ClipboardList} title="Dossier de besoins"
-      hint={project.needsBriefUpdatedAt ? `Mis à jour le ${fmtDay(project.needsBriefUpdatedAt)}` : "Rédigé par Bayiri après la prise de contact, puis partagé avec le partenaire choisi."}
+      hint={`Synthèse du rendez-vous rédigée par Bayiri : c'est le cahier des charges du projet. Il n'est attribué à aucune entreprise à l'avance : il est transmis automatiquement à celle que le client choisit, pour qu'elle prépare plans, devis et échéancier.${project.needsBriefUpdatedAt ? ` Mis à jour le ${fmtDay(project.needsBriefUpdatedAt)}.` : ""}`}
       action={canManage && !editing && <Button size="sm" variant="outline" onClick={() => { setText(project.needsBrief || ""); setEditing(true); }}>{project.needsBrief ? "Modifier" : "Rédiger"}</Button>}>
       {editing ? (
         <div className="space-y-3">
+          {!text.trim() && (
+            <Button size="sm" variant="outline" onClick={() => setText(BRIEF_TEMPLATE)}>Partir du modèle</Button>
+          )}
           <Textarea rows={12} value={text} onChange={e => setText(e.target.value)} className="text-sm leading-relaxed"
             placeholder={"Terrain : 500 m², titre foncier, Ouaga 2000\nProgramme : villa R+1, 4 chambres, 2 salons\nBudget : 80 000 €, versé en 4 tranches\nDélais : livraison souhaitée fin 2027\nContraintes : client à l'étranger, visites en visio"} />
           <div className="flex justify-end gap-2">
@@ -265,7 +274,7 @@ function Partners({ project, user, reload }) {
 }
 
 /* ---------- Pilotage de l'étape (équipe Bayiri) ---------- */
-function StepControl({ project, reload }) {
+export function StepControl({ project, reload, compact }) {
   const { toast } = useToast();
   const [busy, setBusy] = useState(false);
   const steps = pipelineFor(project.type);
@@ -286,10 +295,9 @@ function StepControl({ project, reload }) {
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-[#C9C9C2] px-5 py-4">
+    <div className={`flex flex-wrap items-center gap-3 ${compact ? "border-t border-[#EAEAE6] pt-4" : "rounded-2xl border border-dashed border-[#C9C9C2] px-5 py-4"}`}>
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] uppercase tracking-[0.14em] text-[#5A5A54] font-semibold">Étape actuelle</p>
-        <p className="text-sm font-semibold">{statusLabel(normalizeStatus(project.status))}</p>
+        <p className="text-xs text-[#5A5A54]">Étape actuelle : <span className="font-semibold text-[#0A0A0A]">{statusLabel(normalizeStatus(project.status))}</span></p>
         {blocked && <p className="text-xs text-[#5A5A54] mt-0.5">{blocked}</p>}
       </div>
       <Button size="sm" disabled={busy || !!blocked} onClick={go}>Passer à « {next.label} »<ArrowRight className="w-3.5 h-3.5 ml-1.5" /></Button>
@@ -303,7 +311,6 @@ export default function JourneyPanel({ project, user, reload }) {
   const showPartners = project.type === "construction";
   return (
     <div className="space-y-5">
-      {canManage && <StepControl project={project} reload={reload} />}
       {showPartners && normalizeStatus(project.status) === "choix_partenaire" && (
         <Partners project={project} user={user} reload={reload} />
       )}

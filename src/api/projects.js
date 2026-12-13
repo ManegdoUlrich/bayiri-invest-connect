@@ -32,6 +32,16 @@ export const projectsApi = {
   updateMeeting: (id, meetingId, data) => api.patch(`/projects/${id}/meetings/${meetingId}`, data),
   setShortlist:  (id, partners)        => api.put(`/projects/${id}/shortlist`, { partners }),
 
+  // Documents à fournir par le client
+  requestDocuments: (id, documents)       => api.post(`/projects/${id}/documents`, { documents }),
+  updateDocument:   (id, docId, data)     => api.patch(`/projects/${id}/documents/${docId}`, data),
+  deleteDocument:   (id, docId)           => api.delete(`/projects/${id}/documents/${docId}`),
+  uploadDocument:   (id, docId, file) => {
+    const fd = new FormData()
+    fd.append('file', file)
+    return api.upload(`/projects/${id}/documents/${docId}/file`, fd)
+  },
+
   updateMilestone: (projectId, milestoneId, data) =>
     api.patch(`/projects/${projectId}/milestones/${milestoneId}`, data),
 }

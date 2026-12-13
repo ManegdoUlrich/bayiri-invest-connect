@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { projectsApi } from "@/api/projects";
-import { sendNotification, notifMessages } from "@/lib/notifications";
-import { Shield, Clock, CheckCircle, Send, Edit, Eye } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Shield, Clock, CheckCircle, Eye, ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -18,44 +18,11 @@ const sigStatusConfig = {
 export default function AdminContractManager() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [editProject, setEditProject] = useState(null);
   const [viewSig, setViewSig] = useState(null);
-  const [contractText, setContractText] = useState("");
-  const [saving, setSaving] = useState(false);
-  const [requesting, setRequesting] = useState(null);
 
   useEffect(() => {
     projectsApi.list().then(p => { setProjects(p); setLoading(false); });
   }, []);
-
-  const openEdit = (project) => {
-    setEditProject(project);
-    setContractText(project.contractContent || "");
-  };
-
-  const saveContract = async () => {
-    setSaving(true);
-    await projectsApi.update(editProject.id, { contractContent: contractText });
-    setProjects(prev => prev.map(p => p.id === editProject.id ? { ...p, contractContent: contractText } : p));
-    setSaving(false);
-    setEditProject(null);
-  };
-
-  const requestSignature = async (project) => {
-    setRequesting(project.id);
-    await projectsApi.update(project.id, { signatureStatus: "en_attente" });
-    setProjects(prev => prev.map(p => p.id === project.id ? { ...p, signatureStatus: "en_attente" } : p));
-
-    await sendNotification({
-      userId: project.clientId,
-      type: "signature_request",
-      title: "Votre contrat est prêt à signer",
-      message: notifMessages.signature_request(),
-      projectId: project.id,
-      projectTitle: project.title,
-    });
-    setRequesting(null);
-  };
 
   if (loading) return <div className="flex items-center justify-center h-64"><div className="w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin" /></div>;
 
@@ -105,18 +72,14 @@ export default function AdminContractManager() {
                     </td>
                     <td className="p-4">
                       <div className="flex items-center justify-end gap-1">
-                        <Button variant="ghost" size="sm" onClick={() => openEdit(project)}>
-                          <Edit className="w-3.5 h-3.5 mr-1" /> Contrat
-                        </Button>
+                        <Link to={`/projects/${project.id}?tab=contrat`}>
+                          <Button variant={project.signatureStatus === "signe" ? "ghost" : "outline"} size="sm">
+                            {project.signatureStatus === "signe" ? "Voir" : "Relire et envoyer"}<ArrowUpRight className="w-3.5 h-3.5 ml-1" />
+                          </Button>
+                        </Link>
                         {project.signatureStatus === "signe" && (
                           <Button variant="ghost" size="sm" onClick={() => setViewSig(project)}>
                             <Eye className="w-3.5 h-3.5 mr-1" /> Signature
-                          </Button>
-                        )}
-                        {project.signatureStatus !== "signe" && (
-                          <Button size="sm" variant="outline" disabled={requesting === project.id || project.signatureStatus === "en_attente"} onClick={() => requestSignature(project)}>
-                            <Send className="w-3.5 h-3.5 mr-1" />
-                            {project.signatureStatus === "en_attente" ? "Demandé" : requesting === project.id ? "Envoi..." : "Demander"}
                           </Button>
                         )}
                       </div>
@@ -128,25 +91,6 @@ export default function AdminContractManager() {
           </table>
         </div>
       </div>
-
-      {/* Edit contract dialog */}
-      <Dialog open={!!editProject} onOpenChange={() => setEditProject(null)}>
-        <DialogContent className="max-w-2xl">
-          <DialogHeader>
-            <DialogTitle className="font-heading">Modifier le contrat : {editProject?.title}</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-4">
-            <div>
-              <Label>Contenu du contrat (laisser vide pour utiliser le modèle par défaut)</Label>
-              <Textarea value={contractText} onChange={e => setContractText(e.target.value)} rows={14} className="font-mono text-xs mt-2" placeholder="Contenu du contrat..." />
-            </div>
-            <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setEditProject(null)}>Annuler</Button>
-              <Button onClick={saveContract} disabled={saving}>{saving ? "Enregistrement..." : "Enregistrer"}</Button>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
 
       {/* View signature dialog */}
       <Dialog open={!!viewSig} onOpenChange={() => setViewSig(null)}>

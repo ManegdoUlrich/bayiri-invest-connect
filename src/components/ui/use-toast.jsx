@@ -1,8 +1,10 @@
 // Inspired by react-hot-toast library
 import { useState, useEffect } from "react";
 
-const TOAST_LIMIT = 20;
-const TOAST_REMOVE_DELAY = 1000000;
+const TOAST_LIMIT = 3;
+const TOAST_REMOVE_DELAY = 300;      // le temps de l'animation de sortie
+const TOAST_DURATION = 4000;         // fermeture automatique
+const TOAST_ERROR_DURATION = 7000;   // les erreurs restent un peu plus longtemps
 
 const actionTypes = {
   ADD_TOAST: "ADD_TOAST",
@@ -133,6 +135,9 @@ function toast({ ...props }) {
       },
     },
   });
+
+  const duration = props.duration ?? (props.variant === "destructive" ? TOAST_ERROR_DURATION : TOAST_DURATION);
+  if (duration !== Infinity) setTimeout(dismiss, duration);
 
   return {
     id,

@@ -6,6 +6,14 @@ export const paymentsApi = {
   update: (id, data) => api.patch(`/payments/${id}`, data),
   delete: (id)       => api.delete(`/payments/${id}`),
 
+  // Appels de fonds
+  forProject:   (projectId)  => api.get(`/payments?projectId=${encodeURIComponent(projectId)}`),
+  request:      (data)       => api.post('/payments/requests', data),
+  fromSchedule: (projectId)  => api.post('/payments/requests/from-schedule', { projectId }),
+  declare:      (id, reference) => api.post(`/payments/${id}/declare`, { reference }),
+  confirm:      (id)         => api.post(`/payments/${id}/confirm`),
+  reject:       (id, note)   => api.post(`/payments/${id}/reject`, { note }),
+
   // Stripe Checkout — crée une session et retourne l'URL de redirection
   stripeCheckout: (paymentId, successUrl, cancelUrl) =>
     api.post('/payments/stripe/checkout', { paymentId, successUrl, cancelUrl }),

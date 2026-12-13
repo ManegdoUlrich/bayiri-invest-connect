@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, Link, useNavigate, useSearchParams } from "react-router-dom";
 import { projectsApi } from "@/api/projects";
 import { reportsApi } from "@/api/reports";
-import { paymentsApi } from "@/api/payments";
 import { useAuth } from "@/lib/AuthContext";
-import { ArrowLeft, MapPin, Calendar, CreditCard, Image, MessageCircle, FileText, PenLine, CheckCircle, Shield, Globe, Hash, User, Camera, Mic, CheckSquare, Building2, Scale, Home, HelpCircle, ChevronRight, FolderOpen } from "lucide-react";
+import { ArrowLeft, MapPin, Calendar, CreditCard, Image, MessageCircle, FileText, CheckCircle, Shield, User, Camera, Mic, CheckSquare, Building2, Scale, Home, HelpCircle, FolderOpen, FileCheck2, Route, ArrowRight, Hourglass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -15,7 +14,10 @@ import ChatBox from "../components/ChatBox";
 import ContractSignModal from "../components/ContractSignModal";
 import ContractTab from "../components/ContractTab";
 import NegotiationPanel from "../components/NegotiationPanel";
-import JourneyPanel from "../components/JourneyPanel";
+import JourneyPanel, { StepControl } from "../components/JourneyPanel";
+import DocumentsPanel from "../components/DocumentsPanel";
+import ProjectPaymentsPanel from "../components/ProjectPaymentsPanel";
+import { nextStep } from "@/lib/nextStep";
 import { STATUS_LABELS, pipelineFor, normalizeStatus } from "@/lib/projectStatus";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
@@ -35,28 +37,34 @@ export default function ProjectDetail() {
   const navigate = useNavigate();
   const [project, setProject] = useState(null);
   const [reports, setReports] = useState([]);
-  const [payments, setPayments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showContract, setShowContract] = useState(false);
   const [reportDetail, setReportDetail] = useState(null);
 
   const [tab, setTab] = useState("timeline");
+  const [searchParams] = useSearchParams();
 
   const reloadProject = async () => setProject(await projectsApi.get(id));
+
+  // Onglets disponibles selon le rôle et l'avancement
+  const tabsFor = (proj) => {
+    const role = user?.role;
+    return {
+      construction: !!proj.partnerId && role !== "agent",
+      payments: role !== "agent",
+    };
+  };
 
   useEffect(() => {
     async function load() {
       try {
         const proj = await projectsApi.get(id);
         setProject(proj);
-        // Étapes de démarrage : on ouvre directement le dossier (rendez-vous, besoins, partenaires)
-        if (["soumis", "accepte", "prise_de_contact", "en_discussion", "dossier_besoins", "choix_partenaire"].includes(proj.status)) setTab("dossier");
-        const [r, pay] = await Promise.all([
-          reportsApi.list({ projectId: proj.id }).catch(() => []),
-          paymentsApi.list().catch(() => []),
-        ]);
-        setReports(r);
-        setPayments(pay);
+        // On ouvre directement l'onglet de la prochaine action
+        const target = searchParams.get("tab") || nextStep(proj, user).tab;
+        const avail = tabsFor(proj);
+        setTab(avail[target] === false ? "dossier" : target);
+        setReports(await reportsApi.list({ projectId: proj.id }).catch(() => []));
       } catch {
         setProject(null);
       } finally {
@@ -93,80 +101,72 @@ export default function ProjectDetail() {
         <ArrowLeft className="w-4 h-4" /> Retour aux projets
       </Link>
 
-      {/* Hero */}
-      <div className="relative rounded-2xl overflow-hidden h-56 lg:h-72">
+      {/* En-tête */}
+      <div className="relative rounded-2xl overflow-hidden h-40 lg:h-48">
         <img src={cover} alt="" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-        <div className="absolute bottom-6 left-6 right-6">
-          <Badge className="mb-3 bg-white/20 text-white border-white/30 backdrop-blur-sm">
+        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+        <div className="absolute bottom-5 left-5 right-5">
+          <Badge className="mb-2 bg-white/20 text-white border-white/30 backdrop-blur-sm">
             {statusLabels[project.status] || project.status}
           </Badge>
-          <h1 className="text-3xl lg:text-4xl font-heading font-bold text-white">{project.title}</h1>
-          <div className="flex items-center gap-4 mt-3 text-white/80 text-sm">
-            {project.city && <span className="flex items-center gap-1"><MapPin className="w-4 h-4" />{project.city}, {project.country}</span>}
+          <h1 className="text-2xl lg:text-3xl font-heading font-bold text-white">{project.title}</h1>
+          <div className="flex flex-wrap items-center gap-4 mt-2 text-white/80 text-sm">
+            {project.city && <span className="flex items-center gap-1"><MapPin className="w-4 h-4" />{project.city}{project.country ? `, ${project.country}` : ""}</span>}
+            {project.partner && <span className="flex items-center gap-1"><Building2 className="w-4 h-4" />{project.partner.name}</span>}
             {project.startDate && <span className="flex items-center gap-1"><Calendar className="w-4 h-4" />{new Date(project.startDate).toLocaleDateString("fr-FR")}</span>}
           </div>
         </div>
       </div>
 
-      {/* Progress bar */}
-      <div className="bg-card rounded-2xl border border-border/50 p-6">
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-sm font-medium">Progression globale</span>
-          <span className="text-2xl font-heading font-bold text-primary">{project.progress || 0}%</span>
-        </div>
-        <Progress value={project.progress || 0} className="h-3" />
-        {project.budget && (
-          <div className="flex items-center justify-between mt-4 pt-4 border-t border-border/50 text-sm">
-            <span className="text-muted-foreground">Budget total</span>
-            <span className="font-heading font-bold text-lg">{project.budget?.toLocaleString("fr-FR")} €</span>
-          </div>
-        )}
-      </div>
-
-      {/* Tabs */}
-      {/* Contract signature CTA */}
-      {project.signatureStatus === "en_attente" && (
-        <div className="bg-primary/5 border border-primary/20 rounded-2xl p-5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-              <PenLine className="w-5 h-5 text-primary" />
+      {/* Prochaine étape */}
+      {(() => {
+        const ns = nextStep(project, user);
+        const staff = user?.role === "admin" || (user?.role === "agent" && project.agentId === user?.id);
+        const avail = tabsFor(project);
+        const canOpen = ns.tab && avail[ns.tab] !== false && ns.tab !== tab;
+        const ToneIcon = ns.tone === "action" ? ArrowRight : Hourglass;
+        return (
+          <div className={`rounded-2xl border p-5 ${ns.tone === "action" ? "border-[#111110] bg-white" : "border-[#EAEAE6] bg-[#F7F6F2]"}`}>
+            <div className="flex flex-wrap items-center gap-4">
+              <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${ns.tone === "action" ? "bg-[#111110] text-white" : "bg-white text-[#3A3A36] border border-[#EAEAE6]"}`}>
+                <ToneIcon className="w-5 h-5" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] uppercase tracking-[0.14em] text-[#5A5A54] font-semibold">{ns.tone === "action" ? "À faire maintenant" : "En attente"}</p>
+                <p className="font-semibold">{ns.title}</p>
+                {ns.detail && <p className="text-sm text-[#5A5A54] mt-0.5">{ns.detail}</p>}
+              </div>
+              {canOpen && <Button size="sm" variant={ns.tone === "action" ? "default" : "outline"} onClick={() => setTab(ns.tab)}>Ouvrir</Button>}
             </div>
-            <div>
-              <p className="font-semibold text-sm">Votre contrat est prêt à signer</p>
-              <p className="text-xs text-muted-foreground">Signature électronique sécurisée et juridiquement valable</p>
-            </div>
+            {staff && <div className="mt-4"><StepControl project={project} reload={reloadProject} compact /></div>}
           </div>
-          <Button onClick={() => setShowContract(true)}>
-            <PenLine className="w-4 h-4 mr-2" /> Signer maintenant
-          </Button>
-        </div>
-      )}
-      {project.signatureStatus === "signe" && (
-        <div className="bg-green-500/5 border border-green-500/20 rounded-2xl p-4 flex items-center gap-3">
-          <CheckCircle className="w-5 h-5 text-green-600" />
-          <p className="text-sm text-green-700 font-medium">Contrat signé le {new Date(project.signatureDate).toLocaleDateString("fr-FR")}</p>
-        </div>
-      )}
+        );
+      })()}
 
       <Tabs value={tab} onValueChange={setTab} className="space-y-6">
-        <TabsList className="bg-muted/50 p-1 rounded-xl flex-wrap h-auto">
-          <TabsTrigger value="timeline" className="rounded-lg gap-2">Avancement</TabsTrigger>
+        <TabsList className="bg-muted/50 p-1 rounded-xl flex-wrap h-auto justify-start">
+          <TabsTrigger value="timeline" className="rounded-lg gap-2"><Route className="w-4 h-4" />Parcours</TabsTrigger>
           <TabsTrigger value="dossier" className="rounded-lg gap-2"><FolderOpen className="w-4 h-4" />Dossier</TabsTrigger>
-          <TabsTrigger value="photos" className="rounded-lg gap-2"><Image className="w-4 h-4" />Photos</TabsTrigger>
-          <TabsTrigger value="reports" className="rounded-lg gap-2"><FileText className="w-4 h-4" />Rapports</TabsTrigger>
-          <TabsTrigger value="payments" className="rounded-lg gap-2"><CreditCard className="w-4 h-4" />Paiements</TabsTrigger>
-          <TabsTrigger value="contrat" className="rounded-lg gap-2"><Shield className="w-4 h-4" />Contrat</TabsTrigger>
-          {project.partnerId && user?.role !== "agent" && (
+          {tabsFor(project).construction && (
             <TabsTrigger value="construction" className="rounded-lg gap-2"><Building2 className="w-4 h-4" />Plans et devis</TabsTrigger>
           )}
-          <TabsTrigger value="chat" className="rounded-lg gap-2"><MessageCircle className="w-4 h-4" />Chat</TabsTrigger>
+          <TabsTrigger value="documents" className="rounded-lg gap-2"><FileCheck2 className="w-4 h-4" />Documents</TabsTrigger>
+          <TabsTrigger value="contrat" className="rounded-lg gap-2"><Shield className="w-4 h-4" />Contrat</TabsTrigger>
+          {tabsFor(project).payments && (
+            <TabsTrigger value="payments" className="rounded-lg gap-2"><CreditCard className="w-4 h-4" />Paiements</TabsTrigger>
+          )}
+          <TabsTrigger value="reports" className="rounded-lg gap-2"><FileText className="w-4 h-4" />Rapports</TabsTrigger>
+          <TabsTrigger value="photos" className="rounded-lg gap-2"><Image className="w-4 h-4" />Photos</TabsTrigger>
+          <TabsTrigger value="chat" className="rounded-lg gap-2"><MessageCircle className="w-4 h-4" />Messages</TabsTrigger>
         </TabsList>
 
         <TabsContent value="timeline">
           <div className="space-y-6">
             <div className="bg-card rounded-2xl border border-border/50 p-6">
-              <h3 className="font-heading font-semibold mb-6">Avancement du projet</h3>
+              <div className="flex items-center justify-between gap-4 mb-6">
+                <h3 className="font-heading font-semibold">Parcours du projet</h3>
+                {project.progress > 0 && <span className="text-sm text-[#5A5A54]">Chantier : <span className="font-semibold text-[#0A0A0A]">{project.progress} %</span></span>}
+              </div>
               {(() => {
                 const pipeline = pipelineFor(project.type);
                 const currentIdx = project.status === "termine"
@@ -319,36 +319,21 @@ export default function ProjectDetail() {
           </div>
         </TabsContent>
 
-        <TabsContent value="payments">
-          <div className="space-y-3">
-            {payments.length === 0 ? (
-              <div className="text-center py-8 text-muted-foreground text-sm">Aucun paiement enregistré.</div>
-            ) : (
-              payments.map((pay) => (
-                <div key={pay.id} className="bg-card rounded-xl border border-border/50 p-5 flex items-center justify-between">
-                  <div>
-                    <p className="font-semibold">{pay.description || pay.type}</p>
-                    <p className="text-sm text-muted-foreground">
-                      {pay.nextDueDate ? new Date(pay.nextDueDate).toLocaleDateString("fr-FR") : ""}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <p className="font-heading font-bold text-lg">{pay.amount?.toLocaleString("fr-FR")} €</p>
-                    <Badge variant={pay.status === "a_jour" ? "default" : "outline"} className={pay.status === "a_jour" ? "bg-green-500" : ""}>
-                      {pay.status === "a_jour" ? "À jour" : pay.status === "en_attente_validation" ? "En attente" : pay.status === "en_retard" ? "En retard" : pay.status}
-                    </Badge>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
+        {tabsFor(project).payments && (
+          <TabsContent value="payments">
+            <ProjectPaymentsPanel project={project} user={user} reload={reloadProject} />
+          </TabsContent>
+        )}
+
+        <TabsContent value="documents">
+          <DocumentsPanel project={project} user={user} reload={reloadProject} />
         </TabsContent>
 
         <TabsContent value="contrat">
-          <ContractTab project={project} onSign={() => setShowContract(true)} />
+          <ContractTab project={project} user={user} reload={reloadProject} onSign={() => setShowContract(true)} />
         </TabsContent>
 
-        {project.partnerId && user?.role !== "agent" && (
+        {tabsFor(project).construction && (
           <TabsContent value="construction">
             <NegotiationPanel projectId={project.id} />
           </TabsContent>
@@ -363,7 +348,7 @@ export default function ProjectDetail() {
         project={project}
         open={showContract}
         onClose={() => setShowContract(false)}
-        onSigned={(updated) => setProject(updated)}
+        onSigned={() => reloadProject()}
       />
 
       {/* Détail rapport */}
