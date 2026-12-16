@@ -20,6 +20,7 @@ import ProjectPaymentsPanel from "../components/ProjectPaymentsPanel";
 import { nextStep } from "@/lib/nextStep";
 import { STATUS_LABELS, pipelineFor, normalizeStatus } from "@/lib/projectStatus";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import ReportMedia from "@/components/ReportMedia";
 
 const statusLabels = STATUS_LABELS;
 
@@ -360,7 +361,7 @@ export default function ProjectDetail() {
 
       {/* Détail rapport */}
       <Dialog open={!!reportDetail} onOpenChange={() => setReportDetail(null)}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-4xl w-[96vw] max-h-[94vh] overflow-y-auto p-5 sm:p-8">
           {reportDetail && (
             <>
               <DialogHeader>
@@ -396,19 +397,7 @@ export default function ProjectDetail() {
                     </div>
                   </div>
                 )}
-                {reportDetail.photos?.length > 0 && (
-                  <div>
-                    <p className="font-semibold text-sm mb-2 flex items-center gap-2"><Camera className="w-4 h-4 text-primary" /> Photos ({reportDetail.photos.length})</p>
-                    <div className="grid grid-cols-3 gap-2">
-                      {reportDetail.photos.map(ph => (
-                        <div key={ph.id} className="relative aspect-square rounded-xl overflow-hidden">
-                          <img src={ph.url} alt={ph.caption || ""} className="w-full h-full object-cover" />
-                          {ph.caption && <div className="absolute bottom-0 left-0 right-0 bg-black/50 text-white text-xs p-1.5 truncate">{ph.caption}</div>}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                <ReportMedia items={reportDetail.photos || []} />
                 {reportDetail.audioNotesUrl && (
                   <div>
                     <p className="font-semibold text-sm mb-2 flex items-center gap-2"><Mic className="w-4 h-4 text-primary" /> Note audio</p>

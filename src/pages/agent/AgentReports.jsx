@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useToast } from "@/components/ui/use-toast";
 import { reportsApi } from "@/api/reports";
 import { projectsApi } from "@/api/projects";
 import { useAuth } from "@/lib/AuthContext";
@@ -34,6 +35,8 @@ export default function AgentReports() {
   const [showNew, setShowNew]   = useState(false);
   const [form, setForm]         = useState(EMPTY_FORM);
   const [saving, setSaving]     = useState(false);
+  const [uploadInfo, setUploadInfo] = useState(null);
+  const { toast } = useToast();
   const [saveError, setSaveError] = useState("");
 
   // Enregistrement audio
@@ -147,13 +150,23 @@ export default function AgentReports() {
         longitude: lng,
       });
 
-      // Upload photos
-      for (const p of (pendingPhotos || [])) {
-        await reportsApi.addPhoto(report.id, p.file, p.caption).catch(console.error);
+      // Envoi des photos et vidéos, une par une
+      const failed = [];
+      const list = pendingPhotos || [];
+      for (let i = 0; i < list.length; i++) {
+        setUploadInfo(`Envoi du fichier ${i + 1} sur ${list.length}…`);
+        try { await reportsApi.addPhoto(report.id, list[i].file, list[i].caption); }
+        catch (e) { failed.push(`${list[i].file?.name || "fichier"} : ${e.message || "échec"}`); }
       }
-      // Upload note audio
+      // Note audio
       if (pendingAudio) {
-        await reportsApi.addAudio(report.id, pendingAudio).catch(console.error);
+        setUploadInfo("Envoi de la note audio…");
+        try { await reportsApi.addAudio(report.id, pendingAudio); }
+        catch (e) { failed.push(`note audio : ${e.message || "échec"}`); }
+      }
+      setUploadInfo(null);
+      if (failed.length) {
+        toast({ title: "Rapport enregistré, mais certains fichiers n'ont pas été envoyés", description: failed.join(" · "), variant: "destructive" });
       }
 
       setReports(prev => [report, ...prev]);
@@ -178,6 +191,7 @@ export default function AgentReports() {
       console.error("Erreur lors de la création du rapport :", err);
       setSaveError(err.message || "Erreur lors de la soumission.");
     }
+    setUploadInfo(null);
     setSaving(false);
   };
 
@@ -338,17 +352,19 @@ export default function AgentReports() {
 
             {/* Photos */}
             <div>
-              <Label>Photos ({form.pendingPhotos?.length ?? 0}/20)</Label>
+              <Label>Photos et vidéos ({form.pendingPhotos?.length ?? 0}/20)</Label>
               <label className="flex items-center justify-center gap-2 border-2 border-dashed border-border rounded-xl p-5 cursor-pointer hover:border-primary/50 transition-colors mt-2">
                 <Upload className="w-5 h-5 text-muted-foreground" />
-                <span className="text-sm text-muted-foreground">Ajouter des photos</span>
-                <input type="file" accept="image/*" multiple className="hidden" onChange={handlePhotoUpload} />
+                <span className="text-sm text-muted-foreground">Ajouter des photos ou des vidéos (vidéo : 100 Mo max.)</span>
+                <input type="file" accept="image/*,video/*" multiple className="hidden" onChange={handlePhotoUpload} />
               </label>
               {(form.pendingPhotos?.length ?? 0) > 0 && (
                 <div className="flex gap-2 mt-3 flex-wrap">
                   {form.pendingPhotos.map((p, i) => (
                     <div key={i} className="relative group">
-                      <img src={p.preview} alt="" className="w-16 h-16 rounded-lg object-cover" />
+                      {p.file?.type?.startsWith("video/")
+                        ? <video src={p.preview} muted className="w-16 h-16 rounded-lg object-cover bg-black" />
+                        : <img src={p.preview} alt="" className="w-16 h-16 rounded-lg object-cover" />}
                       <button
                         type="button"
                         onClick={() => setForm(prev => ({ ...prev, pendingPhotos: prev.pendingPhotos.filter((_, j) => j !== i) }))}
@@ -410,7 +426,7 @@ export default function AgentReports() {
             )}
 
             <Button onClick={saveReport} disabled={saving || !form.title || !form.projectId} className="w-full">
-              {saving ? "Envoi en cours…" : "Soumettre le rapport"}
+              {saving ? (uploadInfo || "Envoi en cours…") : "Soumettre le rapport"}
             </Button>
           </div>
         </DialogContent>

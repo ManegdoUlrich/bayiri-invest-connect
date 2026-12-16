@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import ReportMedia from "@/components/ReportMedia";
 
 const statusBadge = (s) => {
   if (s === "valide") return { label: "Validé",    cls: "bg-green-500/10 text-green-700 border-green-500/30" };
@@ -118,7 +119,7 @@ export default function AdminReports() {
 
       {/* ===== Dialog détail ===== */}
       <Dialog open={!!detail} onOpenChange={() => setDetail(null)}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-4xl w-[96vw] max-h-[94vh] overflow-y-auto p-5 sm:p-8">
           {detail && (
             <>
               <DialogHeader>
@@ -175,25 +176,7 @@ export default function AdminReports() {
                   )}
 
                   {/* Photos */}
-                  {detail.photos?.length > 0 && (
-                    <div>
-                      <p className="font-semibold text-sm mb-2 flex items-center gap-2">
-                        <Camera className="w-4 h-4 text-primary" /> Photos ({detail.photos.length})
-                      </p>
-                      <div className="grid grid-cols-3 gap-2">
-                        {detail.photos.map((ph) => (
-                          <div key={ph.id} className="relative aspect-square rounded-xl overflow-hidden">
-                            <img src={ph.url} alt={ph.caption || ""} className="w-full h-full object-cover" />
-                            {ph.caption && (
-                              <div className="absolute bottom-0 left-0 right-0 bg-black/50 text-white text-xs p-1.5 truncate">
-                                {ph.caption}
-                              </div>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <ReportMedia items={detail.photos || []} />
 
                   {/* Note audio */}
                   {detail.audioNotesUrl && (
