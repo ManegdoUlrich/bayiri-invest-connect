@@ -119,11 +119,11 @@ export default function AdminReports() {
 
       {/* ===== Dialog détail ===== */}
       <Dialog open={!!detail} onOpenChange={() => setDetail(null)}>
-        <DialogContent className="max-w-4xl w-[96vw] max-h-[94vh] overflow-y-auto p-5 sm:p-8">
+        <DialogContent className="w-screen h-[100dvh] max-w-none rounded-none sm:w-[94vw] sm:h-[92vh] sm:max-w-6xl sm:rounded-2xl overflow-y-auto content-start p-5 sm:p-10">
           {detail && (
             <>
               <DialogHeader>
-                <DialogTitle className="font-heading pr-8">{detail.title}</DialogTitle>
+                <DialogTitle className="font-heading text-xl sm:text-2xl pr-8">{detail.title}</DialogTitle>
               </DialogHeader>
 
               {detailLoading ? (

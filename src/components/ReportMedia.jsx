@@ -33,6 +33,7 @@ export default function ReportMedia({ items = [] }) {
   }, [open, items.length]);
 
   if (!items.length) return null;
+  const single = items.length === 1;
   const nbVideos = items.filter(isVideo).length;
   const nbPhotos = items.length - nbVideos;
   const label = [nbPhotos && `${nbPhotos} photo${nbPhotos > 1 ? "s" : ""}`, nbVideos && `${nbVideos} vidéo${nbVideos > 1 ? "s" : ""}`].filter(Boolean).join(" · ");
@@ -43,13 +44,13 @@ export default function ReportMedia({ items = [] }) {
         <Camera className="w-4 h-4 text-primary" /> Photos et vidéos
         <span className="text-xs font-normal text-muted-foreground">({label})</span>
       </p>
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+      <div className={`grid gap-3 ${single ? "grid-cols-1" : items.length === 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2 lg:grid-cols-3"}`}>
         {items.map((m, i) => (
           <button
             key={m.id || i}
             type="button"
             onClick={() => setIndex(i)}
-            className="group relative aspect-[4/3] rounded-xl overflow-hidden bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className={`group relative rounded-xl overflow-hidden bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${single ? "h-[60vh] max-h-[640px]" : "aspect-[4/3]"}`}
             aria-label={`Agrandir ${isVideo(m) ? "la vidéo" : "la photo"} ${i + 1}`}
           >
             {isVideo(m) ? (
@@ -60,7 +61,7 @@ export default function ReportMedia({ items = [] }) {
                 </span>
               </>
             ) : (
-              <img src={m.url} alt={m.caption || ""} loading="lazy" className="w-full h-full object-cover transition-transform group-hover:scale-[1.03]" />
+              <img src={m.url} alt={m.caption || ""} loading="lazy" className={`w-full h-full transition-transform ${single ? "object-contain" : "object-cover group-hover:scale-[1.03]"}`} />
             )}
             {m.caption && <span className="absolute bottom-0 inset-x-0 bg-black/55 text-white text-xs p-1.5 truncate text-left">{m.caption}</span>}
           </button>
