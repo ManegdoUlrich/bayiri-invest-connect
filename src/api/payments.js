@@ -21,6 +21,12 @@ export const paymentsApi = {
   // Portail Stripe — permet au client de gérer son abonnement
   stripePortal: () => api.get('/payments/stripe/portal'),
 
+  // Agrégateur LigdiCash (Mobile Money + carte)
+  ligdicashConfig:   ()          => api.get('/payments/ligdicash/config'),
+  ligdicashInit:     (paymentId) => api.post('/payments/ligdicash/init', { paymentId }),
+  ligdicashStatus:   (reference) => api.get(`/payments/ligdicash/status/${encodeURIComponent(reference)}`),
+  ligdicashSimulate: (reference, fail = false) => api.post(`/payments/ligdicash/simulate/${encodeURIComponent(reference)}`, { fail }),
+
   // Mobile Money via CinetPay
   mobileMoneyInitiate: (paymentId, phoneNumber, operateur) =>
     api.post('/payments/cinetpay/initiate', { paymentId, phoneNumber, operateur }),

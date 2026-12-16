@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import {
   CheckCircle, ArrowRight, ArrowLeft,
   CreditCard, Smartphone, Calendar, Zap,
-  Building2, MapPin, TrendingUp, Shield, Truck, HelpCircle
+  Building2, MapPin, Shield, Truck, HelpCircle
 } from "lucide-react";
 
 const EUR_TO_XOF = 655.957;
@@ -43,10 +43,7 @@ const PONCTUEL_TYPES = [
 ];
 
 const LONG_TERME_TYPES = [
-  { v: "achat_immobilier", label: "Achat immobilier",          icon: MapPin },
   { v: "construction",     label: "Construction",              icon: Building2 },
-  { v: "logistique",       label: "Logistique de long terme",  icon: Truck },
-  { v: "commerce",         label: "Commerce",                  icon: TrendingUp },
   { v: "autre",            label: "Autre prestation de long terme", icon: HelpCircle },
 ];
 

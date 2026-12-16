@@ -10,6 +10,7 @@ import ClientDashboard from './pages/ClientDashboard'
 import ProjectsList from './pages/ProjectsList'
 import ProjectDetail from './pages/ProjectDetail'
 import ClientPayments from './pages/ClientPayments'
+import PaiementResultat from './pages/PaiementResultat'
 import ClientMessages from './pages/ClientMessages'
 import AgentDashboard from './pages/agent/AgentDashboard'
 import AgentMissions from './pages/agent/AgentMissions'
@@ -88,6 +89,7 @@ const AuthenticatedApp = () => {
         <Route path="/projects"     element={<PrivateRoute roles={['client', 'admin']}><ProjectsList /></PrivateRoute>} />
         <Route path="/projects/:id" element={<PrivateRoute roles={['client', 'agent', 'admin']}><ProjectDetail /></PrivateRoute>} />
         <Route path="/payments"     element={<PrivateRoute roles={['client', 'admin']}><ClientPayments /></PrivateRoute>} />
+        <Route path="/paiement/resultat" element={<PrivateRoute roles={['client', 'admin']}><PaiementResultat /></PrivateRoute>} />
         <Route path="/messages"     element={<PrivateRoute roles={['client', 'agent', 'admin']}><ClientMessages /></PrivateRoute>} />
         <Route path="/settings"     element={<PrivateRoute><Settings /></PrivateRoute>} />
 

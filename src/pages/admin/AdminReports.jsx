@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { reportsApi } from "@/api/reports";
-import { FileText, CheckCircle, Clock, Search, Camera, CheckSquare, Mic, MapPin, X } from "lucide-react";
+import { FileText, Plus, CheckCircle, Clock, Search, Camera, CheckSquare, Mic, MapPin, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -57,7 +58,12 @@ export default function AdminReports() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
-      <h1 className="text-3xl font-heading font-bold">Rapports</h1>
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <h1 className="text-3xl font-heading font-bold">Rapports</h1>
+        <Link to="/agent/reports?new=1">
+          <Button className="gap-2"><Plus className="w-4 h-4" />Rédiger un rapport de visite</Button>
+        </Link>
+      </div>
 
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />

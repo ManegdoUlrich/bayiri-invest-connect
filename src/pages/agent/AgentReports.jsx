@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import { reportsApi } from "@/api/reports";
 import { projectsApi } from "@/api/projects";
 import { useAuth } from "@/lib/AuthContext";
@@ -45,12 +46,22 @@ export default function AgentReports() {
   // Vue détail
   const [detail, setDetail] = useState(null);
 
+  const [searchParams, setSearchParams] = useSearchParams();
+  const isAdmin = user?.role === "admin";
+
   useEffect(() => {
     async function load() {
       const [r, p] = await Promise.all([reportsApi.list(), projectsApi.list()]);
       setReports(r);
-      setProjects(p);
+      setProjects(p); // l'API ne renvoie à l'agent que ses projets ; l'admin les voit tous
+
       setLoading(false);
+      if (searchParams.get("new")) {
+        const pid = searchParams.get("project");
+        setForm(f => ({ ...f, projectId: pid && p.some(x => x.id === pid) ? pid : f.projectId }));
+        setShowNew(true);
+        setSearchParams({}, { replace: true });
+      }
     }
     load();
   }, []);
@@ -189,7 +200,10 @@ export default function AgentReports() {
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-heading font-bold">Rapports</h1>
+        <div>
+          <h1 className="text-3xl font-heading font-bold">{isAdmin ? "Rapports de visite" : "Rapports"}</h1>
+          {isAdmin && <p className="text-sm text-muted-foreground mt-1">Quand vous visitez un chantier vous-même, rédigez ici votre rapport, comme un agent.</p>}
+        </div>
         <Button onClick={() => setShowNew(true)}>
           <Plus className="w-4 h-4 mr-2" /> Nouveau rapport
         </Button>

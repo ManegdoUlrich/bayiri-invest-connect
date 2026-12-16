@@ -9,29 +9,14 @@ import {
 } from '@/components/ui/dialog'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
 import { CreditCard, Smartphone, Loader2, AlertTriangle } from 'lucide-react'
 
-const OPERATEURS = [
-  { value: 'ORANGE_BF', label: 'Orange Money (Burkina)' },
-  { value: 'MOOV_BF',   label: 'Moov Money (Burkina)' },
-  { value: 'WAVE_CI',   label: 'Wave' },
-]
+const EUR_XOF = 655.957
+const fcfa = (eur) => `${Math.round(Number(eur || 0) * EUR_XOF).toLocaleString('fr-FR')} FCFA`
 
 export default function PaymentModal({ payment, open, onClose }) {
   const [stripeLoading, setStripeLoading] = useState(false)
   const [stripeError, setStripeError]     = useState(null)
-
-  const [phone, setPhone]         = useState('+226 ')
-  const [operateur, setOperateur] = useState('')
   const [mmLoading, setMmLoading] = useState(false)
   const [mmError, setMmError]     = useState(null)
 
@@ -57,35 +42,28 @@ export default function PaymentModal({ payment, open, onClose }) {
     } catch (err) {
       setStripeError(
         err.status === 503
-          ? 'Le paiement par carte n\'est pas encore disponible. Veuillez contacter Bayiri Invest.'
+          ? 'Le paiement par carte n\'est pas encore disponible. Réglez par virement et signalez-le.'
           : (err.message || 'Une erreur est survenue.')
       )
       setStripeLoading(false)
     }
   }
 
-  // ---- Mobile Money ----
-  async function handleMobileMoneyPay() {
-    if (!phone || !operateur) {
-      setMmError('Veuillez renseigner votre numéro et sélectionner un opérateur.')
-      return
-    }
+  // ---- Mobile Money / carte via LigdiCash ----
+  // Le client choisit son opérateur (Orange, Moov, Wave…) sur la page sécurisée de LigdiCash.
+  async function handleLigdicash() {
     setMmLoading(true)
     setMmError(null)
     try {
-      const { payment_url } = await paymentsApi.mobileMoneyInitiate(payment.id, phone, operateur)
-      if (payment_url) {
-        window.location.href = payment_url
+      const r = await paymentsApi.ligdicashInit(payment.id)
+      if (r.paymentUrl) {
+        window.location.href = r.paymentUrl // même onglet : jamais dans une iframe
       } else {
-        setMmError('Impossible de récupérer l\'URL de paiement CinetPay.')
-        setMmLoading(false)
+        // Mode simulation (tests locaux) : page de résultat avec boutons de simulation
+        window.location.href = `/paiement/resultat?ref=${encodeURIComponent(r.reference)}`
       }
     } catch (err) {
-      setMmError(
-        err.status === 503
-          ? 'Le paiement Mobile Money n\'est pas encore disponible. Veuillez contacter Bayiri Invest.'
-          : (err.message || 'Une erreur est survenue.')
-      )
+      setMmError(err.message || 'Une erreur est survenue.')
       setMmLoading(false)
     }
   }
@@ -108,13 +86,13 @@ export default function PaymentModal({ payment, open, onClose }) {
           </DialogDescription>
         </DialogHeader>
 
-        <Tabs defaultValue="carte" className="mt-2">
+        <Tabs defaultValue="mobile_money" className="mt-2">
           <TabsList className="w-full">
-            <TabsTrigger value="carte" className="flex-1 gap-2">
-              <CreditCard className="w-4 h-4" /> Carte bancaire
-            </TabsTrigger>
             <TabsTrigger value="mobile_money" className="flex-1 gap-2">
               <Smartphone className="w-4 h-4" /> Mobile Money
+            </TabsTrigger>
+            <TabsTrigger value="carte" className="flex-1 gap-2">
+              <CreditCard className="w-4 h-4" /> Carte (Europe)
             </TabsTrigger>
           </TabsList>
 
@@ -144,34 +122,12 @@ export default function PaymentModal({ payment, open, onClose }) {
             </Button>
           </TabsContent>
 
-          {/* ---- Onglet Mobile Money ---- */}
+          {/* ---- Onglet Mobile Money (LigdiCash) ---- */}
           <TabsContent value="mobile_money" className="space-y-4 pt-4">
-            <div className="space-y-1">
-              <Label htmlFor="phone">Numéro de téléphone</Label>
-              <Input
-                id="phone"
-                type="tel"
-                placeholder="+226 70 00 00 00"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-              />
-            </div>
-
-            <div className="space-y-1">
-              <Label>Opérateur</Label>
-              <Select value={operateur} onValueChange={setOperateur}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Choisir un opérateur" />
-                </SelectTrigger>
-                <SelectContent>
-                  {OPERATEURS.map((op) => (
-                    <SelectItem key={op.value} value={op.value}>
-                      {op.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+            <p className="text-sm text-muted-foreground bg-muted/40 rounded-lg p-3 border border-border/60">
+              Orange Money, Moov Money, Wave ou carte : vous choisissez sur la page sécurisée de LigdiCash.
+              Montant prélevé : <b className="text-foreground">{fcfa(payment.amount)}</b>. Le paiement est confirmé automatiquement.
+            </p>
 
             {mmError && (
               <div className="flex items-start gap-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3">
@@ -182,12 +138,12 @@ export default function PaymentModal({ payment, open, onClose }) {
 
             <Button
               className="w-full"
-              onClick={handleMobileMoneyPay}
+              onClick={handleLigdicash}
               disabled={mmLoading}
             >
               {mmLoading
                 ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Redirection en cours…</>
-                : `Payer · ${amountLabel}`}
+                : `Payer ${fcfa(payment.amount)}`}
             </Button>
           </TabsContent>
         </Tabs>

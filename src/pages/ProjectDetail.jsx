@@ -288,6 +288,13 @@ export default function ProjectDetail() {
 
         <TabsContent value="reports">
           <div className="space-y-4">
+            {(user?.role === "admin" || (user?.role === "agent" && project.agentId === user?.id)) && (
+              <div className="flex justify-end">
+                <Link to={`/agent/reports?new=1&project=${project.id}`}>
+                  <Button size="sm" className="gap-2"><FileText className="w-4 h-4" />Rédiger un rapport</Button>
+                </Link>
+              </div>
+            )}
             {reports.length === 0 ? (
               <div className="text-center py-8 text-muted-foreground text-sm">Aucun rapport disponible.</div>
             ) : (
